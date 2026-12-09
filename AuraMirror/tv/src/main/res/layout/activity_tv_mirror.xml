@@ -23,7 +23,7 @@
         <LinearLayout
             android:id="@+id/hudOverlay"
             android:layout_width="wrap_content"
-            android:layout_height="44dp"
+            android:layout_height="38dp"
             android:layout_gravity="top|end"
             android:layout_margin="18dp"
             android:background="@drawable/bg_glass_card"
@@ -40,36 +40,6 @@
                 android:text="Mirroring • Sound: Both"
                 android:textColor="#F5F2EB"
                 android:textSize="12sp"
-                android:textStyle="bold" />
-
-            <Button
-                android:id="@+id/btnHudAspect"
-                android:layout_width="wrap_content"
-                android:layout_height="30dp"
-                android:layout_marginStart="12dp"
-                android:background="@drawable/bg_pill_btn"
-                android:minWidth="0dp"
-                android:paddingStart="12dp"
-                android:paddingEnd="12dp"
-                android:text="Fit"
-                android:textAllCaps="false"
-                android:textColor="#F5F2EB"
-                android:textSize="11sp"
-                android:textStyle="bold" />
-
-            <Button
-                android:id="@+id/btnHudStop"
-                android:layout_width="wrap_content"
-                android:layout_height="30dp"
-                android:layout_marginStart="8dp"
-                android:background="@drawable/bg_pill_btn"
-                android:minWidth="0dp"
-                android:paddingStart="12dp"
-                android:paddingEnd="12dp"
-                android:text="Disconnect"
-                android:textAllCaps="false"
-                android:textColor="#E05260"
-                android:textSize="11sp"
                 android:textStyle="bold" />
         </LinearLayout>
     </FrameLayout>
@@ -197,89 +167,6 @@
                     android:text="00:00"
                     android:textColor="#ADA89E"
                     android:textSize="12sp" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <Button
-                    android:id="@+id/btnCastBack10"
-                    android:layout_width="wrap_content"
-                    android:layout_height="34dp"
-                    android:background="@drawable/bg_pill_btn"
-                    android:minWidth="0dp"
-                    android:paddingStart="14dp"
-                    android:paddingEnd="14dp"
-                    android:text="-10s"
-                    android:textAllCaps="false"
-                    android:textColor="#F5F2EB"
-                    android:textSize="12sp" />
-
-                <Button
-                    android:id="@+id/btnCastPlayPause"
-                    android:layout_width="wrap_content"
-                    android:layout_height="34dp"
-                    android:layout_marginStart="10dp"
-                    android:background="@drawable/bg_pill_btn"
-                    android:minWidth="0dp"
-                    android:paddingStart="16dp"
-                    android:paddingEnd="16dp"
-                    android:text="Pause"
-                    android:textAllCaps="false"
-                    android:textColor="#DFBA62"
-                    android:textSize="12sp"
-                    android:textStyle="bold" />
-
-                <Button
-                    android:id="@+id/btnCastFwd10"
-                    android:layout_width="wrap_content"
-                    android:layout_height="34dp"
-                    android:layout_marginStart="10dp"
-                    android:background="@drawable/bg_pill_btn"
-                    android:minWidth="0dp"
-                    android:paddingStart="14dp"
-                    android:paddingEnd="14dp"
-                    android:text="+10s"
-                    android:textAllCaps="false"
-                    android:textColor="#F5F2EB"
-                    android:textSize="12sp" />
-
-                <Button
-                    android:id="@+id/btnCastAspect"
-                    android:layout_width="wrap_content"
-                    android:layout_height="34dp"
-                    android:layout_marginStart="14dp"
-                    android:background="@drawable/bg_pill_btn"
-                    android:minWidth="0dp"
-                    android:paddingStart="14dp"
-                    android:paddingEnd="14dp"
-                    android:text="Screen: Fit"
-                    android:textAllCaps="false"
-                    android:textColor="#F5F2EB"
-                    android:textSize="12sp" />
-
-                <View
-                    android:layout_width="0dp"
-                    android:layout_height="1dp"
-                    android:layout_weight="1" />
-
-                <Button
-                    android:id="@+id/btnCastStop"
-                    android:layout_width="wrap_content"
-                    android:layout_height="34dp"
-                    android:background="@drawable/bg_pill_btn"
-                    android:minWidth="0dp"
-                    android:paddingStart="16dp"
-                    android:paddingEnd="16dp"
-                    android:text="Stop"
-                    android:textAllCaps="false"
-                    android:textColor="#E05260"
-                    android:textSize="12sp"
-                    android:textStyle="bold" />
             </LinearLayout>
         </LinearLayout>
     </FrameLayout>
@@ -433,115 +320,20 @@
                         android:textSize="13.5sp" />
                 </LinearLayout>
 
-                <LinearLayout
-                    android:layout_width="match_parent"
+                <TextView
+                    android:id="@+id/tvStandbyControlHint"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="18dp"
-                    android:orientation="horizontal">
-
-                    <Button
-                        android:id="@+id/btnAspectMode"
-                        android:layout_width="wrap_content"
-                        android:layout_height="40dp"
-                        android:background="@drawable/bg_pill_btn"
-                        android:minWidth="0dp"
-                        android:paddingStart="16dp"
-                        android:paddingEnd="16dp"
-                        android:text="Screen: Fit"
-                        android:textAllCaps="false"
-                        android:textColor="#F5F2EB"
-                        android:textSize="12.5sp" />
-
-                    <Button
-                        android:id="@+id/btnTvAbout"
-                        android:layout_width="wrap_content"
-                        android:layout_height="40dp"
-                        android:layout_marginStart="12dp"
-                        android:background="@drawable/bg_pill_btn"
-                        android:minWidth="0dp"
-                        android:paddingStart="16dp"
-                        android:paddingEnd="16dp"
-                        android:text="About"
-                        android:textAllCaps="false"
-                        android:textColor="#DFBA62"
-                        android:textSize="12.5sp" />
-
-                    <Button
-                        android:id="@+id/btnOldMiracast"
-                        android:layout_width="wrap_content"
-                        android:layout_height="40dp"
-                        android:layout_marginStart="12dp"
-                        android:background="@drawable/bg_pill_btn"
-                        android:minWidth="0dp"
-                        android:paddingStart="16dp"
-                        android:paddingEnd="16dp"
-                        android:text="TV Miracast"
-                        android:textAllCaps="false"
-                        android:textColor="#ADA89E"
-                        android:textSize="12.5sp" />
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:orientation="horizontal">
-
-                    <Button
-                        android:id="@+id/btnTvVault"
-                        android:layout_width="wrap_content"
-                        android:layout_height="38dp"
-                        android:background="@drawable/bg_pill_btn"
-                        android:minWidth="0dp"
-                        android:paddingStart="14dp"
-                        android:paddingEnd="14dp"
-                        android:text="Cleaner &amp; Vault"
-                        android:textAllCaps="false"
-                        android:textColor="#DFBA62"
-                        android:textSize="12sp" />
-
-                    <Button
-                        android:id="@+id/btnTvRamBoost"
-                        android:layout_width="wrap_content"
-                        android:layout_height="38dp"
-                        android:layout_marginStart="10dp"
-                        android:background="@drawable/bg_pill_btn"
-                        android:minWidth="0dp"
-                        android:paddingStart="14dp"
-                        android:paddingEnd="14dp"
-                        android:text="1-Tap Speedup"
-                        android:textAllCaps="false"
-                        android:textColor="#2ECC8F"
-                        android:textSize="12sp" />
-
-                    <Button
-                        android:id="@+id/btnTvPhoneDrive"
-                        android:layout_width="wrap_content"
-                        android:layout_height="38dp"
-                        android:layout_marginStart="10dp"
-                        android:background="@drawable/bg_pill_btn"
-                        android:minWidth="0dp"
-                        android:paddingStart="14dp"
-                        android:paddingEnd="14dp"
-                        android:text="Phone Drive"
-                        android:textAllCaps="false"
-                        android:textColor="#FF4D2E"
-                        android:textSize="12sp" />
-
-                    <Button
-                        android:id="@+id/btnToggleMiniHud"
-                        android:layout_width="wrap_content"
-                        android:layout_height="38dp"
-                        android:layout_marginStart="10dp"
-                        android:background="@drawable/bg_pill_btn"
-                        android:minWidth="0dp"
-                        android:paddingStart="14dp"
-                        android:paddingEnd="14dp"
-                        android:text="HUD: On"
-                        android:textAllCaps="false"
-                        android:textColor="#ADA89E"
-                        android:textSize="12sp" />
-                </LinearLayout>
+                    android:layout_marginTop="16dp"
+                    android:background="@drawable/bg_status_pill"
+                    android:paddingStart="14dp"
+                    android:paddingTop="6dp"
+                    android:paddingEnd="14dp"
+                    android:paddingBottom="6dp"
+                    android:text="Screen: Fit  •  Controlled 100% from Castly Phone App"
+                    android:textColor="#E5B95C"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
             </LinearLayout>
 
             <!-- Right Quick Pair Card -->
@@ -721,17 +513,6 @@
                     android:layout_height="match_parent"
                     android:contentDescription="Instagram QR" />
             </FrameLayout>
-
-            <Button
-                android:id="@+id/btnCloseTvAbout"
-                android:layout_width="150dp"
-                android:layout_height="40dp"
-                android:layout_marginTop="16dp"
-                android:background="@drawable/bg_pill_btn"
-                android:text="Close"
-                android:textAllCaps="false"
-                android:textColor="#F5F2EB"
-                android:textStyle="bold" />
         </LinearLayout>
     </FrameLayout>
 
@@ -768,23 +549,11 @@
                 android:id="@+id/tvPhotoCaption"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginEnd="16dp"
-                android:maxWidth="360dp"
+                android:maxWidth="420dp"
                 android:singleLine="true"
                 android:text="Photo"
                 android:textColor="#F5F2EB"
                 android:textSize="13sp"
-                android:textStyle="bold" />
-
-            <Button
-                android:id="@+id/btnCloseTvPhoto"
-                android:layout_width="96dp"
-                android:layout_height="34dp"
-                android:background="@drawable/bg_pill_btn"
-                android:text="Close"
-                android:textAllCaps="false"
-                android:textColor="#E05260"
-                android:textSize="12sp"
                 android:textStyle="bold" />
         </LinearLayout>
     </FrameLayout>
@@ -833,4 +602,47 @@
         android:textSize="11.5sp"
         android:textStyle="bold"
         android:visibility="visible" />
+
+    <!-- 10. Animated Castly Launch Intro Splash -->
+    <FrameLayout
+        android:id="@+id/layoutTvIntro"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#060506"
+        android:visibility="visible">
+
+        <LinearLayout
+            android:id="@+id/tvIntroCard"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:id="@+id/ivTvIntroLogo"
+                android:layout_width="156dp"
+                android:layout_height="156dp"
+                android:contentDescription="@string/app_name"
+                android:src="@drawable/brand_logo_rahul" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Castly"
+                android:textColor="#F8F4EE"
+                android:textSize="34sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="BY RAHUL ROSHIYA  •  ZERO-LAG CINEMA"
+                android:textColor="#E5B95C"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </FrameLayout>
 </FrameLayout>

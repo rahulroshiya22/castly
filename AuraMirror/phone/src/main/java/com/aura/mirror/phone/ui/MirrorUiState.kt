@@ -111,6 +111,8 @@ interface PhoneUiCallbacks {
     fun onEnablePrivateNightMode()
     fun onNightAudioBoostChange(pct: Int)
     fun onTriggerTvSpeedup()
+    fun onOpenTvVault(tab: Int = 0)
+    fun onToggleTvHud()
     fun onAddPhoneDriveFile()
     fun onOpenPhoneDriveOnTv()
     fun onCastDriveFile(token: String)

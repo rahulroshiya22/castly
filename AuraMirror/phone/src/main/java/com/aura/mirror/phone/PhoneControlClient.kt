@@ -217,6 +217,28 @@ object PhoneControlClient {
         }.start()
     }
 
+    fun sendOpenVaultAsync(tvIp: String, tab: Int = 0) {
+        if (tvIp.isBlank()) return
+        Thread {
+            sendCommand(
+                tvIp,
+                JSONObject().put("cmd", "open_vault").put("tab", tab),
+                expectReply = false
+            )
+        }.start()
+    }
+
+    fun sendToggleHudAsync(tvIp: String) {
+        if (tvIp.isBlank()) return
+        Thread {
+            sendCommand(
+                tvIp,
+                JSONObject().put("cmd", "toggle_hud"),
+                expectReply = false
+            )
+        }.start()
+    }
+
     fun sendTouchTapAsync(tvIp: String, xNorm: Float, yNorm: Float) {
         if (tvIp.isBlank()) return
         Thread {

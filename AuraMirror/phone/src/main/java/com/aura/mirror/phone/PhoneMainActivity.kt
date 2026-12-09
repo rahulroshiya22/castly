@@ -51,6 +51,7 @@ class PhoneMainActivity : AppCompatActivity(), PhoneUiCallbacks {
         private const val KEY_AUDIO_ROUTE = "audio_route"
         private const val KEY_CAST_URL = "last_cast_url"
         private const val KEY_WELCOME_DONE = "welcome_done"
+        private const val KEY_FILL_ASPECT = "remote_fill_aspect"
     }
 
     private val bgExec = Executors.newSingleThreadExecutor()
@@ -171,8 +172,8 @@ class PhoneMainActivity : AppCompatActivity(), PhoneUiCallbacks {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        window.statusBarColor = Color.parseColor("#050507")
-        window.navigationBarColor = Color.parseColor("#050507")
+        window.statusBarColor = Color.parseColor("#060506")
+        window.navigationBarColor = Color.parseColor("#060506")
 
         tvFinder = TvFinder(this)
         val prefs = getSharedPreferences(PREF_NAME, MODE_PRIVATE)
@@ -183,6 +184,7 @@ class PhoneMainActivity : AppCompatActivity(), PhoneUiCallbacks {
         } else ""
         val savedRoute = prefs.getInt(KEY_AUDIO_ROUTE, AuraProtocol.AUDIO_ROUTE_BOTH)
         val savedUrl = prefs.getString(KEY_CAST_URL, "") ?: ""
+        val savedFill = prefs.getBoolean(KEY_FILL_ASPECT, false)
         val welcomeStep = if (!prefs.getBoolean(KEY_WELCOME_DONE, false)) 0 else null
         val alreadyActive = MirrorSenderService.isStreaming || CastSessionService.isCasting
 
@@ -202,6 +204,7 @@ class PhoneMainActivity : AppCompatActivity(), PhoneUiCallbacks {
             } else "Ready to share screen",
             castSnapshot = CastSessionService.lastSnapshot,
             recentLinks = VideoGalleryHelper.getRecentLinks(this),
+            remoteFillAspect = savedFill,
             welcomeStep = welcomeStep
         )
 
@@ -612,10 +615,16 @@ class PhoneMainActivity : AppCompatActivity(), PhoneUiCallbacks {
     }
 
     override fun onToggleRemoteAspect() {
-        val ip = requireTvIp() ?: return
         val fill = !uiState.remoteFillAspect
         uiState = uiState.copy(remoteFillAspect = fill)
-        PhoneControlClient.sendAspectAsync(ip, fill)
+        getSharedPreferences(PREF_NAME, MODE_PRIVATE).edit().putBoolean(KEY_FILL_ASPECT, fill).apply()
+        val ip = resolveTargetIp()
+        if (ip.isNotEmpty()) {
+            PhoneControlClient.sendAspectAsync(ip, fill)
+            Toast.makeText(this, if (fill) "TV Screen: Fill" else "TV Screen: Fit", Toast.LENGTH_SHORT).show()
+        } else {
+            Toast.makeText(this, "Connect TV first to apply ${if (fill) "Fill" else "Fit"}", Toast.LENGTH_SHORT).show()
+        }
     }
 
     override fun onCycleSleepTimer() {
@@ -704,6 +713,17 @@ class PhoneMainActivity : AppCompatActivity(), PhoneUiCallbacks {
         PhoneControlClient.sendTvSpeedupAsync(ip)
         Toast.makeText(this, "1-Tap TV Speedup sent!", Toast.LENGTH_SHORT).show()
         onRefreshTvStats()
+    }
+
+    override fun onOpenTvVault(tab: Int) {
+        val ip = requireTvIp() ?: return
+        PhoneControlClient.sendOpenVaultAsync(ip, tab)
+        Toast.makeText(this, "Opening TV Cleaner & Vault…", Toast.LENGTH_SHORT).show()
+    }
+
+    override fun onToggleTvHud() {
+        val ip = requireTvIp() ?: return
+        PhoneControlClient.sendToggleHudAsync(ip)
     }
 
     override fun onAddPhoneDriveFile() {
@@ -882,6 +902,7 @@ class PhoneMainActivity : AppCompatActivity(), PhoneUiCallbacks {
         val phoneLabel = "${Build.MANUFACTURER} ${Build.MODEL}".trim().ifBlank { "Android Phone" }
         PhoneControlClient.sendHelloAsync(ip, phoneLabel, via)
         PhoneControlClient.sendAudioRouteAsync(ip, uiState.audioRoute)
+        PhoneControlClient.sendAspectAsync(ip, uiState.remoteFillAspect)
         onRefreshTvStats()
     }
 
@@ -910,6 +931,7 @@ class PhoneMainActivity : AppCompatActivity(), PhoneUiCallbacks {
     private fun beginMirrorFlow() {
         val ip = requireTvIp() ?: return
         saveLastTv(ip, uiState.selectedTvName)
+        PhoneControlClient.sendAspectAsync(ip, uiState.remoteFillAspect)
         if (uiState.audioEnabled && Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             val granted = ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) ==
                 PackageManager.PERMISSION_GRANTED

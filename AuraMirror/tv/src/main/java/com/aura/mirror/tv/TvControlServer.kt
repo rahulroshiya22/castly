@@ -46,6 +46,8 @@ class TvControlServer(
         fun onLowLatencyMode(enabled: Boolean)
         fun onTvSpeedup()
         fun onOpenPhoneDrive(driveUrl: String)
+        fun onOpenVault(tabIndex: Int = 0)
+        fun onToggleMiniHud()
     }
 
     companion object {
@@ -157,6 +159,14 @@ class TvControlServer(
                 "open_phone_drive" -> {
                     val url = json.optString("url")
                     if (url.isNotBlank()) callback.onOpenPhoneDrive(url)
+                    false
+                }
+                "open_vault" -> {
+                    callback.onOpenVault(json.optInt("tab", 0))
+                    false
+                }
+                "toggle_hud" -> {
+                    callback.onToggleMiniHud()
                     false
                 }
                 "download_url" -> {

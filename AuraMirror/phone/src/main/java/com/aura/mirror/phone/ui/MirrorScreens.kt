@@ -72,6 +72,7 @@ import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.ShaderBrush
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
@@ -159,6 +160,73 @@ fun MirrorPhoneApp(
             exit = fadeOut(tween(200))
         ) {
             PhoneBlackoutOverlay(onWake = { callbacks.onSetPhoneBlackout(false) })
+        }
+
+        CastlyIntroOverlay()
+    }
+}
+
+@Composable
+private fun CastlyIntroOverlay() {
+    var visible by remember { mutableStateOf(true) }
+    var animateIn by remember { mutableStateOf(false) }
+
+    LaunchedEffect(Unit) {
+        animateIn = true
+        kotlinx.coroutines.delay(1450L)
+        visible = false
+    }
+
+    AnimatedVisibility(
+        visible = visible,
+        enter = fadeIn(tween(220)),
+        exit = fadeOut(tween(340))
+    ) {
+        val scale by androidx.compose.animation.core.animateFloatAsState(
+            targetValue = if (animateIn) 1f else 0.78f,
+            animationSpec = androidx.compose.animation.core.spring(
+                dampingRatio = 0.65f,
+                stiffness = 280f
+            ),
+            label = "introScale"
+        )
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(MirrorColors.VoidBlack),
+            contentAlignment = Alignment.Center
+        ) {
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                modifier = Modifier.graphicsLayer {
+                    scaleX = scale
+                    scaleY = scale
+                }
+            ) {
+                Image(
+                    painter = painterResource(R.drawable.brand_logo_rahul),
+                    contentDescription = AuraProtocol.BRAND_NAME,
+                    modifier = Modifier
+                        .size(120.dp)
+                        .clip(RoundedCornerShape(30.dp))
+                        .border(1.5.dp, MirrorColors.GoldChampagne, RoundedCornerShape(30.dp))
+                )
+                Spacer(Modifier.height(16.dp))
+                Text(
+                    text = AuraProtocol.BRAND_NAME,
+                    color = MirrorColors.InkPrimary,
+                    fontSize = 30.sp,
+                    fontWeight = FontWeight.Bold
+                )
+                Spacer(Modifier.height(4.dp))
+                Text(
+                    text = "BY RAHUL ROSHIYA",
+                    color = MirrorColors.GoldChampagne,
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.Bold,
+                    letterSpacing = 2.5.sp
+                )
+            }
         }
     }
 }
@@ -842,6 +910,29 @@ private fun ConnectedControlDeck(
                     accent = state.lowLatencyMode
                 ) { callbacks.onToggleLowLatencyPreset(!state.lowLatencyMode) }
             }
+            Spacer(Modifier.height(10.dp))
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = "TV Display Scaling",
+                    color = MirrorColors.InkSecondary,
+                    fontSize = 12.5.sp,
+                    fontWeight = FontWeight.SemiBold
+                )
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    ObsidianChipButton(
+                        text = "Fit",
+                        accent = !state.remoteFillAspect
+                    ) { if (state.remoteFillAspect) callbacks.onToggleRemoteAspect() }
+                    ObsidianChipButton(
+                        text = "Fill Screen",
+                        accent = state.remoteFillAspect
+                    ) { if (!state.remoteFillAspect) callbacks.onToggleRemoteAspect() }
+                }
+            }
             AnimatedVisibility(visible = showFineTuning) {
                 Column(
                     modifier = Modifier.padding(top = 12.dp),
@@ -1445,6 +1536,13 @@ private fun RemoteControlTab(
                         ObsidianChipButton("Vol -", modifier = Modifier.weight(1f)) { callbacks.onRemoteNav("vol_down") }
                         ObsidianChipButton("Vol +", modifier = Modifier.weight(1f)) { callbacks.onRemoteNav("vol_up") }
                     }
+                    Spacer(Modifier.height(6.dp))
+                    ObsidianChipButton(
+                        text = if (state.remoteFillAspect) "TV Screen: Fill" else "TV Screen: Fit",
+                        accent = state.remoteFillAspect,
+                        modifier = Modifier.fillMaxWidth(),
+                        onClick = callbacks::onToggleRemoteAspect
+                    )
                 }
             } else {
                 LuxuryTrackpadSurface(
@@ -1765,6 +1863,14 @@ private fun TvStorageAndQuickSendCard(
                 ObsidianChipButton("1-Tap Speedup", accent = true, onClick = callbacks::onTriggerTvSpeedup)
                 ObsidianChipButton("Refresh", onClick = callbacks::onRefreshTvStats)
             }
+        }
+        Spacer(Modifier.height(8.dp))
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            ObsidianChipButton("Open TV Vault", modifier = Modifier.weight(1f)) { callbacks.onOpenTvVault(0) }
+            ObsidianChipButton("TV HUD On/Off", modifier = Modifier.weight(1f)) { callbacks.onToggleTvHud() }
         }
         Spacer(Modifier.height(8.dp))
         if (stats != null) {

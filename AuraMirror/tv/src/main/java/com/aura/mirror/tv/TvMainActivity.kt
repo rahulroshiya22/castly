@@ -62,8 +62,6 @@ class TvMainActivity : AppCompatActivity(),
     private lateinit var surfaceMirror: SurfaceView
     private lateinit var hudOverlay: LinearLayout
     private lateinit var tvLiveStats: TextView
-    private lateinit var btnHudAspect: Button
-    private lateinit var btnHudStop: Button
 
     private lateinit var layoutCastPlayer: FrameLayout
     private lateinit var surfaceCast: SurfaceView
@@ -75,24 +73,13 @@ class TvMainActivity : AppCompatActivity(),
     private lateinit var tvCastPos: TextView
     private lateinit var pbCastTimeline: ProgressBar
     private lateinit var tvCastDur: TextView
-    private lateinit var btnCastBack10: Button
-    private lateinit var btnCastPlayPause: Button
-    private lateinit var btnCastFwd10: Button
-    private lateinit var btnCastAspect: Button
-    private lateinit var btnCastStop: Button
 
     private lateinit var tvStandbyStatus: TextView
     private lateinit var tvTvIp: TextView
     private lateinit var tvStandbyAudioRoute: TextView
     private lateinit var tvConnectedDeviceBadge: TextView
+    private lateinit var tvStandbyControlHint: TextView
     private lateinit var ivQr: ImageView
-    private lateinit var btnAspectMode: Button
-    private lateinit var btnTvAbout: Button
-    private lateinit var btnOldMiracast: Button
-    private lateinit var btnTvVault: Button
-    private lateinit var btnTvRamBoost: Button
-    private lateinit var btnTvPhoneDrive: Button
-    private lateinit var btnToggleMiniHud: Button
     private lateinit var tvMiniStatsHud: TextView
 
     private var miniHudEnabled = true
@@ -105,13 +92,13 @@ class TvMainActivity : AppCompatActivity(),
     private lateinit var layoutTvSyncFlash: FrameLayout
     private lateinit var layoutTvAboutModal: FrameLayout
     private lateinit var ivIgQr: ImageView
-    private lateinit var btnCloseTvAbout: Button
     private lateinit var layoutTvPhotoViewer: FrameLayout
     private lateinit var ivTvPhoto: ImageView
     private lateinit var tvPhotoCaption: TextView
-    private lateinit var btnCloseTvPhoto: Button
     private lateinit var tvConnectToast: TextView
     private lateinit var ivTvPointer: ImageView
+    private lateinit var layoutTvIntro: FrameLayout
+    private lateinit var tvIntroCard: LinearLayout
 
     private var pendingReversePhoneIp: String? = null
 
@@ -174,8 +161,6 @@ class TvMainActivity : AppCompatActivity(),
         surfaceMirror = findViewById(R.id.surfaceMirror)
         hudOverlay = findViewById(R.id.hudOverlay)
         tvLiveStats = findViewById(R.id.tvLiveStats)
-        btnHudAspect = findViewById(R.id.btnHudAspect)
-        btnHudStop = findViewById(R.id.btnHudStop)
 
         layoutCastPlayer = findViewById(R.id.layoutCastPlayer)
         surfaceCast = findViewById(R.id.surfaceCast)
@@ -187,37 +172,26 @@ class TvMainActivity : AppCompatActivity(),
         tvCastPos = findViewById(R.id.tvCastPos)
         pbCastTimeline = findViewById(R.id.pbCastTimeline)
         tvCastDur = findViewById(R.id.tvCastDur)
-        btnCastBack10 = findViewById(R.id.btnCastBack10)
-        btnCastPlayPause = findViewById(R.id.btnCastPlayPause)
-        btnCastFwd10 = findViewById(R.id.btnCastFwd10)
-        btnCastAspect = findViewById(R.id.btnCastAspect)
-        btnCastStop = findViewById(R.id.btnCastStop)
 
         tvStandbyStatus = findViewById(R.id.tvStandbyStatus)
         tvTvIp = findViewById(R.id.tvTvIp)
         tvStandbyAudioRoute = findViewById(R.id.tvStandbyAudioRoute)
         tvConnectedDeviceBadge = findViewById(R.id.tvConnectedDeviceBadge)
+        tvStandbyControlHint = findViewById(R.id.tvStandbyControlHint)
         ivQr = findViewById(R.id.ivQr)
-        btnAspectMode = findViewById(R.id.btnAspectMode)
-        btnTvAbout = findViewById(R.id.btnTvAbout)
-        btnOldMiracast = findViewById(R.id.btnOldMiracast)
-        btnTvVault = findViewById(R.id.btnTvVault)
-        btnTvRamBoost = findViewById(R.id.btnTvRamBoost)
-        btnTvPhoneDrive = findViewById(R.id.btnTvPhoneDrive)
-        btnToggleMiniHud = findViewById(R.id.btnToggleMiniHud)
         tvMiniStatsHud = findViewById(R.id.tvMiniStatsHud)
 
         layoutTvPrivacyCurtain = findViewById(R.id.layoutTvPrivacyCurtain)
         layoutTvSyncFlash = findViewById(R.id.layoutTvSyncFlash)
         layoutTvAboutModal = findViewById(R.id.layoutTvAboutModal)
         ivIgQr = findViewById(R.id.ivIgQr)
-        btnCloseTvAbout = findViewById(R.id.btnCloseTvAbout)
         layoutTvPhotoViewer = findViewById(R.id.layoutTvPhotoViewer)
         ivTvPhoto = findViewById(R.id.ivTvPhoto)
         tvPhotoCaption = findViewById(R.id.tvPhotoCaption)
-        btnCloseTvPhoto = findViewById(R.id.btnCloseTvPhoto)
         tvConnectToast = findViewById(R.id.tvConnectToast)
         ivTvPointer = findViewById(R.id.ivTvPointer)
+        layoutTvIntro = findViewById(R.id.layoutTvIntro)
+        tvIntroCard = findViewById(R.id.tvIntroCard)
 
         surfaceMirror.holder.addCallback(object : SurfaceHolder.Callback {
             override fun surfaceCreated(holder: SurfaceHolder) { mirrorSurfaceReady = true }
@@ -245,8 +219,8 @@ class TvMainActivity : AppCompatActivity(),
             onFileUploaded = { kind, file -> handleUploadedFile(kind, file) }
         )
 
-        setupControls()
         startAmbientStandbyAnim()
+        playIntroSplash()
         discoveryServer.start()
         videoReceiver.start()
         audioReceiver.start()
@@ -259,6 +233,34 @@ class TvMainActivity : AppCompatActivity(),
                 mainHandler.post { if (!isFinishing && !isDestroyed) ivIgQr.setImageBitmap(igQr) }
             }
         }
+    }
+
+    private fun playIntroSplash() {
+        layoutTvIntro.visibility = View.VISIBLE
+        layoutTvIntro.alpha = 1f
+        tvIntroCard.scaleX = 0.80f
+        tvIntroCard.scaleY = 0.80f
+        tvIntroCard.alpha = 0f
+        tvIntroCard.animate()
+            .scaleX(1f)
+            .scaleY(1f)
+            .alpha(1f)
+            .setDuration(420L)
+            .setInterpolator(OvershootInterpolator(1.2f))
+            .start()
+        mainHandler.postDelayed({ dismissIntroImmediate() }, 1600L)
+    }
+
+    private fun dismissIntroImmediate() {
+        if (layoutTvIntro.visibility != View.VISIBLE) return
+        layoutTvIntro.animate()
+            .alpha(0f)
+            .setDuration(320L)
+            .withEndAction {
+                layoutTvIntro.visibility = View.GONE
+                layoutTvIntro.alpha = 1f
+            }
+            .start()
     }
 
     private fun startAmbientStandbyAnim() {
@@ -379,134 +381,20 @@ class TvMainActivity : AppCompatActivity(),
         return surfaceMirror.holder.surface?.takeIf { it.isValid }
     }
 
-    private fun styleFocusAwareButton(btn: Button, normalHex: String) {
-        val focusSpring = OvershootInterpolator(1.3f)
-        btn.setTextColor(Color.parseColor(normalHex))
-        btn.setOnFocusChangeListener { v, hasFocus ->
-            (v as Button).setTextColor(
-                if (hasFocus) Color.parseColor("#0A0A0D") else Color.parseColor(normalHex)
-            )
-            v.animate().cancel()
-            v.animate()
-                .scaleX(if (hasFocus) 1.06f else 1.0f)
-                .scaleY(if (hasFocus) 1.06f else 1.0f)
-                .setDuration(140L)
-                .setInterpolator(focusSpring)
-                .start()
-        }
-    }
-
-    private fun setupControls() {
-        styleFocusAwareButton(btnAspectMode, "#F5F2EB")
-        styleFocusAwareButton(btnTvAbout, "#DFBA62")
-        styleFocusAwareButton(btnOldMiracast, "#ADA89E")
-        styleFocusAwareButton(btnHudAspect, "#F5F2EB")
-        styleFocusAwareButton(btnHudStop, "#E05260")
-        styleFocusAwareButton(btnCastBack10, "#F5F2EB")
-        styleFocusAwareButton(btnCastPlayPause, "#DFBA62")
-        styleFocusAwareButton(btnCastFwd10, "#F5F2EB")
-        styleFocusAwareButton(btnCastAspect, "#F5F2EB")
-        styleFocusAwareButton(btnCastStop, "#E05260")
-        styleFocusAwareButton(btnCloseTvAbout, "#F5F2EB")
-        styleFocusAwareButton(btnCloseTvPhoto, "#E05260")
-        styleFocusAwareButton(btnTvVault, "#E5B95C")
-        styleFocusAwareButton(btnTvRamBoost, "#2ECC8F")
-        styleFocusAwareButton(btnTvPhoneDrive, "#FF4D2E")
-        styleFocusAwareButton(btnToggleMiniHud, "#ACA69E")
-
-        btnTvVault.setOnClickListener {
-            startActivity(Intent(this, TvVaultActivity::class.java))
-        }
-        btnTvRamBoost.setOnClickListener { onTvSpeedup() }
-        btnTvPhoneDrive.setOnClickListener {
-            val url = lastPhoneDriveUrl.ifBlank {
-                if (connectedPhoneIp.isNotBlank()) "http://$connectedPhoneIp:${AuraProtocol.CAST_HTTP_PORT}" else ""
-            }
-            startActivity(
-                Intent(this, TvPhoneDriveActivity::class.java)
-                    .putExtra(TvPhoneDriveActivity.EXTRA_DRIVE_URL, url)
-            )
-        }
-        btnToggleMiniHud.setOnClickListener {
-            miniHudEnabled = !miniHudEnabled
-            btnToggleMiniHud.text = if (miniHudEnabled) "HUD: On" else "HUD: Off"
-            tvMiniStatsHud.visibility = if (miniHudEnabled) View.VISIBLE else View.GONE
-            if (miniHudEnabled) updateMiniHud()
-        }
-
-        btnCloseTvPhoto.setOnClickListener { closePhotoViewer() }
-
-        btnAspectMode.setOnClickListener { toggleAspectMode() }
-        btnHudAspect.setOnClickListener {
-            toggleAspectMode()
-            scheduleMirrorHudHide()
-        }
-        btnHudStop.setOnClickListener { returnToStandby() }
-        btnOldMiracast.setOnClickListener { launchOriginalMiracast() }
-
-        btnTvAbout.setOnClickListener {
-            layoutTvAboutModal.visibility = View.VISIBLE
-            btnCloseTvAbout.post { btnCloseTvAbout.requestFocus() }
-        }
-        btnCloseTvAbout.setOnClickListener {
-            layoutTvAboutModal.visibility = View.GONE
-            btnTvAbout.post { btnTvAbout.requestFocus() }
-        }
-
-        btnCastBack10.setOnClickListener {
-            videoCastController.seekRelative(-10_000L)
-            scheduleCastHudHide()
-        }
-        btnCastFwd10.setOnClickListener {
-            videoCastController.seekRelative(10_000L)
-            scheduleCastHudHide()
-        }
-        btnCastPlayPause.setOnClickListener {
-            videoCastController.togglePlayPause()
-            scheduleCastHudHide()
-        }
-        btnCastAspect.setOnClickListener {
-            toggleAspectMode()
-            scheduleCastHudHide()
-        }
-        btnCastStop.setOnClickListener {
-            videoCastController.stop()
-        }
-    }
-
     private fun toggleAspectMode() = applyAspect(!fillMode)
 
     private fun applyAspect(fill: Boolean) {
         fillMode = fill
         val label = if (fillMode) "Fill" else "Fit"
-        btnAspectMode.text = "Screen: $label"
-        btnCastAspect.text = "Screen: $label"
-        btnHudAspect.text = label
+        tvStandbyControlHint.text = "Screen: $label  •  Controlled 100% from Castly Phone App"
+        ivTvPhoto.scaleType = if (fillMode) ImageView.ScaleType.CENTER_CROP else ImageView.ScaleType.FIT_CENTER
         if (layoutLiveStream.visibility == View.VISIBLE) {
             applySurfaceSize(surfaceMirror, layoutLiveStream, videoWidth, videoHeight)
         }
         if (layoutCastPlayer.visibility == View.VISIBLE) {
             applySurfaceSize(surfaceCast, layoutCastPlayer, castWidth, castHeight)
         }
-    }
-
-    private fun launchOriginalMiracast() {
-        val intents = listOf(
-            Intent().setComponent(
-                ComponentName("com.hisilicon.miracast", "com.hisilicon.miracast.activity.WelcomeActivity")
-            ),
-            Intent(Settings.ACTION_CAST_SETTINGS)
-        )
-        for (i in intents) {
-            try {
-                if (i.resolveActivity(packageManager) != null) {
-                    startActivity(i)
-                    return
-                }
-            } catch (_: Exception) {
-            }
-        }
-        Toast.makeText(this, "TV Miracast not available", Toast.LENGTH_SHORT).show()
+        showTopToast("Screen Mode: $label")
     }
 
     override fun onStart() {
@@ -574,6 +462,7 @@ class TvMainActivity : AppCompatActivity(),
         videoHeight = height
         mainHandler.post {
             if (isFinishing || isDestroyed) return@post
+            dismissIntroImmediate()
             setAmbientRunning(false)
             bringToFrontIfNeeded()
             layoutTvAboutModal.visibility = View.GONE
@@ -627,8 +516,6 @@ class TvMainActivity : AppCompatActivity(),
                 ((snapshot.posMs * 1000L) / snapshot.durMs).toInt().coerceIn(0, 1000)
             } else 0
 
-            btnCastPlayPause.text = if (snapshot.state == "playing") "Pause" else "Play"
-
             when (snapshot.state) {
                 "buffering" -> {
                     tvCastBufferMsg.text = "Loading..."
@@ -666,7 +553,6 @@ class TvMainActivity : AppCompatActivity(),
                 if (layoutLiveStream.visibility != View.VISIBLE) {
                     layoutStandby.visibility = View.VISIBLE
                     setAmbientRunning(true)
-                    btnAspectMode.post { btnAspectMode.requestFocus() }
                 }
             }
         }
@@ -683,6 +569,7 @@ class TvMainActivity : AppCompatActivity(),
         }
         mainHandler.post {
             if (isFinishing || isDestroyed) return@post
+            dismissIntroImmediate()
             setAmbientRunning(false)
             bringToFrontIfNeeded()
             layoutTvPrivacyCurtain.visibility = View.GONE
@@ -958,6 +845,25 @@ class TvMainActivity : AppCompatActivity(),
         }
     }
 
+    override fun onOpenVault(tabIndex: Int) {
+        runOnUiThread {
+            startActivity(
+                Intent(this, TvVaultActivity::class.java)
+                    .putExtra(TvVaultActivity.EXTRA_INITIAL_TAB, tabIndex.coerceIn(0, 3))
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            )
+        }
+    }
+
+    override fun onToggleMiniHud() {
+        runOnUiThread {
+            miniHudEnabled = !miniHudEnabled
+            tvMiniStatsHud.visibility = if (miniHudEnabled) View.VISIBLE else View.GONE
+            if (miniHudEnabled) updateMiniHud()
+            showTopToast(if (miniHudEnabled) "TV HUD On" else "TV HUD Off")
+        }
+    }
+
     override fun onDownloadUrlOnTv(url: String, filename: String, mimeType: String, userAgent: String) {
         runOnUiThread {
             val stats = TvDeviceStats.readStats(this)
@@ -1027,10 +933,10 @@ class TvMainActivity : AppCompatActivity(),
                         if (isFinishing || isDestroyed) return@post
                         if (bmp != null) {
                             bringToFrontIfNeeded()
+                            ivTvPhoto.scaleType = if (fillMode) ImageView.ScaleType.CENTER_CROP else ImageView.ScaleType.FIT_CENTER
                             ivTvPhoto.setImageBitmap(bmp)
                             tvPhotoCaption.text = file.name
                             layoutTvPhotoViewer.visibility = View.VISIBLE
-                            btnCloseTvPhoto.post { btnCloseTvPhoto.requestFocus() }
                         } else {
                             showTopToast("Unable to open image")
                         }
@@ -1095,12 +1001,16 @@ class TvMainActivity : AppCompatActivity(),
         videoReceiver.disconnectAndReset()
         videoCastController.stopQuietly()
         tvStandbyStatus.text = "Ready to Connect"
-        btnAspectMode.post { btnAspectMode.requestFocus() }
     }
 
     private fun applySurfaceSize(sv: SurfaceView, container: FrameLayout, vw: Int, vh: Int) {
-        val cw = container.width.takeIf { it > 0 } ?: resources.displayMetrics.widthPixels
-        val ch = container.height.takeIf { it > 0 } ?: resources.displayMetrics.heightPixels
+        if (vw <= 0 || vh <= 0) return
+        val cw = container.width
+        val ch = container.height
+        if (cw <= 0 || ch <= 0) {
+            container.post { applySurfaceSize(sv, container, vw, vh) }
+            return
+        }
         val scale = if (fillMode) {
             maxOf(cw.toFloat() / vw, ch.toFloat() / vh)
         } else {
@@ -1109,6 +1019,8 @@ class TvMainActivity : AppCompatActivity(),
         val tw = (vw * scale).toInt().coerceAtLeast(100)
         val th = (vh * scale).toInt().coerceAtLeast(100)
         sv.layoutParams = FrameLayout.LayoutParams(tw, th, Gravity.CENTER)
+        sv.requestLayout()
+        container.requestLayout()
     }
 
     private fun scheduleMirrorHudHide() {
@@ -1139,7 +1051,6 @@ class TvMainActivity : AppCompatActivity(),
                         code == KeyEvent.KEYCODE_DPAD_LEFT || code == KeyEvent.KEYCODE_DPAD_RIGHT)
                 ) {
                     castHudOverlay.visibility = View.VISIBLE
-                    btnCastPlayPause.post { btnCastPlayPause.requestFocus() }
                     scheduleCastHudHide()
                     if (code == KeyEvent.KEYCODE_DPAD_LEFT) videoCastController.seekRelative(-10_000L)
                     if (code == KeyEvent.KEYCODE_DPAD_RIGHT) videoCastController.seekRelative(10_000L)
@@ -1154,7 +1065,6 @@ class TvMainActivity : AppCompatActivity(),
                     code == KeyEvent.KEYCODE_DPAD_CENTER || code == KeyEvent.KEYCODE_ENTER)
             ) {
                 hudOverlay.visibility = View.VISIBLE
-                btnHudAspect.post { btnHudAspect.requestFocus() }
                 scheduleMirrorHudHide()
                 return true
             }
