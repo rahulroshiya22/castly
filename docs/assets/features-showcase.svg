@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" width="1200" height="540">
+  <defs>
+    <linearGradient id="cardBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#130E11"/>
+      <stop offset="100%" stop-color="#0B090A"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FF4D2E"/>
+      <stop offset="100%" stop-color="#E5B95C"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="540" rx="22" fill="#060506" stroke="#E5B95C" stroke-opacity="0.25" stroke-width="1.5"/>
+
+  <!-- Card 1: Zero-Lag Screen Mirror -->
+  <g transform="translate(28, 28)">
+    <rect width="560" height="110" rx="16" fill="url(#cardBg)" stroke="#FF4D2E" stroke-opacity="0.4"/>
+    <circle cx="52" cy="55" r="26" fill="#FF4D2E" fill-opacity="0.14"/>
+    <path d="M55 36 L41 58 L52 58 L48 74 L63 51 L52 51 Z" fill="#FF4D2E">
+      <animate attributeName="opacity" values="0.7;1;0.7" dur="1.4s" repeatCount="indefinite"/>
+    </path>
+    <text x="98" y="45" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="800" fill="#F8F4EE">Real Zero-Lag Screen Mirroring</text>
+    <text x="98" y="70" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#B8AFA8">Mirror games, apps, and reels onto your TV with</text>
+    <text x="98" y="88" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#B8AFA8">razor-sharp visuals and lip-synced audio.</text>
+  </g>
+
+  <!-- Card 2: Lock-Safe Movie Cast -->
+  <g transform="translate(612, 28)">
+    <rect width="560" height="110" rx="16" fill="url(#cardBg)" stroke="#E5B95C" stroke-opacity="0.4"/>
+    <circle cx="52" cy="55" r="26" fill="#E5B95C" fill-opacity="0.14"/>
+    <rect x="38" y="51" width="28" height="22" rx="4" fill="none" stroke="#E5B95C" stroke-width="2.2"/>
+    <path d="M44 51 V45 A8 8 0 0 1 60 45 V51" fill="none" stroke="#E5B95C" stroke-width="2.2"/>
+    <polygon points="49,57 49,67 58,62" fill="#2ECC8F">
+      <animate attributeName="opacity" values="0.5;1;0.5" dur="1.6s" repeatCount="indefinite"/>
+    </polygon>
+    <text x="98" y="45" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="800" fill="#F8F4EE">Watch With Phone Screen Locked</text>
+    <text x="98" y="70" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#B8AFA8">Cast any gallery video or web player link—then lock</text>
+    <text x="98" y="88" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#B8AFA8">your phone or use WhatsApp without interruptions.</text>
+  </g>
+
+  <!-- Card 3: Private Night Mode + 200% Boost -->
+  <g transform="translate(28, 154)">
+    <rect width="560" height="110" rx="16" fill="url(#cardBg)" stroke="#E5B95C" stroke-opacity="0.4"/>
+    <circle cx="52" cy="55" r="26" fill="#E5B95C" fill-opacity="0.14"/>
+    <rect x="38" y="52" width="5" height="18" rx="2.5" fill="#E5B95C">
+      <animate attributeName="height" values="10;26;10" dur="0.9s" repeatCount="indefinite"/>
+      <animate attributeName="y" values="60;44;60" dur="0.9s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="49" y="42" width="5" height="28" rx="2.5" fill="#FF4D2E">
+      <animate attributeName="height" values="26;12;26" dur="0.9s" repeatCount="indefinite"/>
+      <animate attributeName="y" values="44;58;44" dur="0.9s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="60" y="48" width="5" height="22" rx="2.5" fill="#E5B95C">
+      <animate attributeName="height" values="14;28;14" dur="0.9s" begin="0.2s" repeatCount="indefinite"/>
+      <animate attributeName="y" values="56;42;56" dur="0.9s" begin="0.2s" repeatCount="indefinite"/>
+    </rect>
+    <text x="98" y="45" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="800" fill="#F8F4EE">Private Night Mode + 200% Boost</text>
+    <text x="98" y="70" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#B8AFA8">Mute the TV completely and enjoy boosted synced</text>
+    <text x="98" y="88" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#B8AFA8">audio privately through phone speakers or earbuds.</text>
+  </g>
+
+  <!-- Card 4: Phone-as-TV-Drive -->
+  <g transform="translate(612, 154)">
+    <rect width="560" height="110" rx="16" fill="url(#cardBg)" stroke="#FF4D2E" stroke-opacity="0.4"/>
+    <circle cx="52" cy="55" r="26" fill="#FF4D2E" fill-opacity="0.14"/>
+    <circle cx="52" cy="55" r="16" fill="none" stroke="#E5B95C" stroke-width="2" stroke-dasharray="16 8">
+      <animateTransform attributeName="transform" type="rotate" from="0 52 55" to="360 52 55" dur="4s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="52" cy="55" r="5" fill="#FF4D2E"/>
+    <text x="98" y="45" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="800" fill="#F8F4EE">Phone-as-TV-Drive (0 MB TV Space)</text>
+    <text x="98" y="70" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#B8AFA8">Stream movies, browse photos, or install APKs stored</text>
+    <text x="98" y="88" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#B8AFA8">on your phone without filling up scarce TV storage.</text>
+  </g>
+
+  <!-- Card 5: 1-Tap TV Speedup & Cleaner -->
+  <g transform="translate(28, 280)">
+    <rect width="560" height="110" rx="16" fill="url(#cardBg)" stroke="#2ECC8F" stroke-opacity="0.4"/>
+    <circle cx="52" cy="55" r="26" fill="#2ECC8F" fill-opacity="0.14"/>
+    <path d="M36 62 A18 18 0 0 1 68 62" fill="none" stroke="#2ECC8F" stroke-width="2.4" stroke-linecap="round"/>
+    <line x1="52" y1="62" x2="63" y2="48" stroke="#E5B95C" stroke-width="2.5" stroke-linecap="round">
+      <animateTransform attributeName="transform" type="rotate" values="-35 52 62;25 52 62;-35 52 62" dur="2.2s" repeatCount="indefinite"/>
+    </line>
+    <text x="98" y="45" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="800" fill="#F8F4EE">1-Tap TV Speedup &amp; APK Cleaner</text>
+    <text x="98" y="70" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#B8AFA8">Free TV memory, clear junk caches, and manage</text>
+    <text x="98" y="88" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#B8AFA8">Downloads &amp; USB drives in one tap from Phone or TV.</text>
+  </g>
+
+  <!-- Card 6: Game Ultra-Low Latency -->
+  <g transform="translate(612, 280)">
+    <rect width="560" height="110" rx="16" fill="url(#cardBg)" stroke="#2ECC8F" stroke-opacity="0.4"/>
+    <circle cx="52" cy="55" r="26" fill="#2ECC8F" fill-opacity="0.14"/>
+    <circle cx="52" cy="55" r="14" fill="none" stroke="#FF4D2E" stroke-width="2"/>
+    <line x1="52" y1="36" x2="52" y2="74" stroke="#E5B95C" stroke-width="1.6"/>
+    <line x1="33" y1="55" x2="71" y2="55" stroke="#E5B95C" stroke-width="1.6"/>
+    <circle cx="52" cy="55" r="4" fill="#2ECC8F">
+      <animate attributeName="r" values="3;6;3" dur="1.2s" repeatCount="indefinite"/>
+    </circle>
+    <text x="98" y="45" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="800" fill="#F8F4EE">Game &amp; Cinema Ultra-Low Latency</text>
+    <text x="98" y="70" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#B8AFA8">Switches to high-response 60 fps streaming and pauses</text>
+    <text x="98" y="88" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#B8AFA8">TV background visuals for smooth fast motion.</text>
+  </g>
+
+  <!-- Card 7: Voice-to-TV Mic -->
+  <g transform="translate(28, 406)">
+    <rect width="560" height="110" rx="16" fill="url(#cardBg)" stroke="#E5B95C" stroke-opacity="0.4"/>
+    <circle cx="52" cy="55" r="26" fill="#E5B95C" fill-opacity="0.14"/>
+    <rect x="46" y="38" width="12" height="22" rx="6" fill="#E5B95C"/>
+    <path d="M40 54 A12 12 0 0 0 64 54 M52 66 V72" fill="none" stroke="#FF4D2E" stroke-width="2.2" stroke-linecap="round">
+      <animate attributeName="opacity" values="0.5;1;0.5" dur="1.4s" repeatCount="indefinite"/>
+    </path>
+    <text x="98" y="45" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="800" fill="#F8F4EE">Speak-to-Type Voice Mic + Air Mouse</text>
+    <text x="98" y="70" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#B8AFA8">Skip typing with the TV remote—just speak into your</text>
+    <text x="98" y="88" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#B8AFA8">phone microphone or glide across TV menus smoothly.</text>
+  </g>
+
+  <!-- Card 8: 1-Phone Direct Hotspot -->
+  <g transform="translate(612, 406)">
+    <rect width="560" height="110" rx="16" fill="url(#cardBg)" stroke="#FF4D2E" stroke-opacity="0.4"/>
+    <circle cx="52" cy="55" r="26" fill="#FF4D2E" fill-opacity="0.14"/>
+    <circle cx="52" cy="64" r="3.5" fill="#E5B95C"/>
+    <path d="M44 57 A11 11 0 0 1 60 57" fill="none" stroke="#E5B95C" stroke-width="2.2" stroke-linecap="round">
+      <animate attributeName="opacity" values="0.3;1;0.3" dur="1.5s" repeatCount="indefinite"/>
+    </path>
+    <path d="M37 50 A20 20 0 0 1 67 50" fill="none" stroke="#FF4D2E" stroke-width="2.2" stroke-linecap="round">
+      <animate attributeName="opacity" values="0.3;1;0.3" dur="1.5s" begin="0.4s" repeatCount="indefinite"/>
+    </path>
+    <text x="98" y="45" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="800" fill="#F8F4EE">No Wi-Fi Needed (Direct Hotspot)</text>
+    <text x="98" y="70" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#B8AFA8">Works anywhere—just turn on Personal Hotspot,</text>
+    <text x="98" y="88" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#B8AFA8">link your TV, and start casting in seconds.</text>
+  </g>
+</svg>

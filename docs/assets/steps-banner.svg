@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 185" width="1200" height="185">
+  <rect width="1200" height="185" rx="20" fill="#060506" stroke="#E5B95C" stroke-opacity="0.28" stroke-width="1.5"/>
+
+  <!-- Step 1 -->
+  <g transform="translate(28, 24)">
+    <rect width="340" height="137" rx="16" fill="#130E11" stroke="#E5B95C" stroke-opacity="0.35"/>
+    <circle cx="42" cy="42" r="18" fill="#E5B95C" fill-opacity="0.18" stroke="#E5B95C" stroke-width="1.5"/>
+    <text x="42" y="47" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="800" fill="#E5B95C">01</text>
+    <text x="72" y="47" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="800" fill="#F8F4EE">Install Both Apps</text>
+    <text x="26" y="82" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#B8AFA8">Download Castly Phone &amp; Castly TV</text>
+    <text x="26" y="102" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#B8AFA8">from the Latest Release above.</text>
+  </g>
+
+  <!-- Animated connector 1->2 -->
+  <line x1="376" y1="92" x2="424" y2="92" stroke="#FF4D2E" stroke-width="2.5" stroke-dasharray="6 6">
+    <animate attributeName="stroke-dashoffset" values="24;0" dur="0.9s" repeatCount="indefinite"/>
+  </line>
+
+  <!-- Step 2 -->
+  <g transform="translate(430, 24)">
+    <rect width="340" height="137" rx="16" fill="#130E11" stroke="#FF4D2E" stroke-opacity="0.35"/>
+    <circle cx="42" cy="42" r="18" fill="#FF4D2E" fill-opacity="0.18" stroke="#FF4D2E" stroke-width="1.5"/>
+    <text x="42" y="47" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="800" fill="#FF4D2E">02</text>
+    <text x="72" y="47" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="800" fill="#F8F4EE">Pair in One Tap</text>
+    <text x="26" y="82" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#B8AFA8">Join the same Wi-Fi or Phone Hotspot</text>
+    <text x="26" y="102" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#B8AFA8">and tap Search Devices or Scan QR.</text>
+  </g>
+
+  <!-- Animated connector 2->3 -->
+  <line x1="778" y1="92" x2="826" y2="92" stroke="#2ECC8F" stroke-width="2.5" stroke-dasharray="6 6">
+    <animate attributeName="stroke-dashoffset" values="24;0" dur="0.9s" repeatCount="indefinite"/>
+  </line>
+
+  <!-- Step 3 -->
+  <g transform="translate(832, 24)">
+    <rect width="340" height="137" rx="16" fill="#130E11" stroke="#2ECC8F" stroke-opacity="0.35"/>
+    <circle cx="42" cy="42" r="18" fill="#2ECC8F" fill-opacity="0.18" stroke="#2ECC8F" stroke-width="1.5"/>
+    <text x="42" y="47" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="800" fill="#2ECC8F">03</text>
+    <text x="72" y="47" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="800" fill="#F8F4EE">Mirror, Cast &amp; Stream</text>
+    <text x="26" y="82" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#B8AFA8">Enjoy Mirror, Lock-Safe Cast, Night</text>
+    <text x="26" y="102" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#B8AFA8">Audio Mode, or Phone Drive.</text>
+  </g>
+</svg>
