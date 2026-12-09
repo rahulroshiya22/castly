@@ -253,3 +253,4 @@ export const INSTAGRAM_HANDLE = '@r0shiya.rahul';
 export const INSTAGRAM_URL = 'https://www.instagram.com/r0shiya.rahul/';
 export const PHONE_APK_PATH = './downloads/Castly-Phone.apk';
 export const TV_APK_PATH = './downloads/Castly-TV.apk';
+export const LAPTOP_EXE_URL = 'https://github.com/rahulroshiya22/castly/releases/latest/download/Castly-Laptop.exe';

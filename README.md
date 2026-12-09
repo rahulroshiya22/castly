@@ -3,9 +3,11 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/rahulroshiya22/castly/releases/latest/download/Castly-Phone.apk"><img src="docs/assets/btn-phone.svg" alt="Download Castly Phone APK" width="330" /></a>
-  &nbsp;&nbsp;&nbsp;
-  <a href="https://github.com/rahulroshiya22/castly/releases/latest/download/Castly-TV.apk"><img src="docs/assets/btn-tv.svg" alt="Download Castly TV APK" width="330" /></a>
+  <a href="https://github.com/rahulroshiya22/castly/releases/latest/download/Castly-Phone.apk"><img src="docs/assets/btn-phone.svg" alt="Download Castly Phone APK" width="260" /></a>
+  &nbsp;&nbsp;
+  <a href="https://github.com/rahulroshiya22/castly/releases/latest/download/Castly-Laptop.exe"><img src="docs/assets/btn-laptop.svg" alt="Download Castly Laptop App" width="260" /></a>
+  &nbsp;&nbsp;
+  <a href="https://github.com/rahulroshiya22/castly/releases/latest/download/Castly-TV.apk"><img src="docs/assets/btn-tv.svg" alt="Download Castly TV APK" width="260" /></a>
 </p>
 
 <p align="center">
@@ -26,6 +28,7 @@ Choose your device below to install the latest **Castly** release, completely fr
 | Application | Compatible With | Latest Release Download |
 | :--- | :--- | :--- |
 | **Castly Phone App** | All Android Phones | **[Latest Release Page](https://github.com/rahulroshiya22/castly/releases/latest)** &bull; [Direct APK (`Castly-Phone.apk`)](https://github.com/rahulroshiya22/castly/releases/latest/download/Castly-Phone.apk) |
+| **Castly Laptop Studio** | Windows 10 / 11 Laptops &amp; PCs | **[Latest Release Page](https://github.com/rahulroshiya22/castly/releases/latest)** &bull; [Direct EXE (`Castly-Laptop.exe`)](https://github.com/rahulroshiya22/castly/releases/latest/download/Castly-Laptop.exe) |
 | **Castly TV App** | Android TVs &amp; Smart TV Boxes | **[Latest Release Page](https://github.com/rahulroshiya22/castly/releases/latest)** &bull; [Direct APK (`Castly-TV.apk`)](https://github.com/rahulroshiya22/castly/releases/latest/download/Castly-TV.apk) |
 
 ---

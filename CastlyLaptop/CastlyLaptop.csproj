@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationIcon>Assets\castly.ico</ApplicationIcon>
+    <AssemblyName>Castly-Laptop</AssemblyName>
+    <RootNamespace>CastlyLaptop</RootNamespace>
+    <Version>1.0.0</Version>
+    <Authors>Rahul Roshiya</Authors>
+    <Product>Castly BY RAHUL ROSHIYA</Product>
+    <Company>Rahul Roshiya (@r0shiya.rahul)</Company>
+    <Description>Zero-Lag Screen Mirror, Video Cast, Laptop-as-TV-Drive &amp; Smart TV Remote for Windows</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="NAudio" Version="2.2.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\logo.jpg" />
+    <Resource Include="Assets\castly.ico" />
+  </ItemGroup>
+
+</Project>

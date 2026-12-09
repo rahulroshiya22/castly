@@ -4,6 +4,10 @@ gradle-8.5/
 **/.gradle/
 **/build/
 **/node_modules/
+CastlyLaptop/bin/
+CastlyLaptop/obj/
+CastlyLaptop/publish/
+Castly-Laptop.exe
 .idea/
 *.iml
 local.properties

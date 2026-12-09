@@ -1,0 +1,480 @@
+<Window x:Class="CastlyLaptop.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Castly BY RAHUL ROSHIYA — Laptop Studio"
+        Width="1060"
+        Height="710"
+        MinWidth="880"
+        MinHeight="620"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ResizeMode="CanResizeWithGrip">
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="54"
+                      CornerRadius="20"
+                      GlassFrameThickness="0"
+                      ResizeBorderThickness="6"/>
+    </WindowChrome.WindowChrome>
+
+    <Border Background="#060506"
+            BorderBrush="#4DE5B95C"
+            BorderThickness="1.2"
+            CornerRadius="18"
+            ClipToBounds="True">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="62"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="34"/>
+            </Grid.RowDefinitions>
+
+            <!-- Ambient Subtle Radial Glow -->
+            <Border Grid.RowSpan="3" IsHitTestVisible="False">
+                <Border.Background>
+                    <RadialGradientBrush Center="0.88,0.12" RadiusX="0.6" RadiusY="0.6">
+                        <GradientStop Color="#22E5B95C" Offset="0"/>
+                        <GradientStop Color="#0CFF4D2E" Offset="0.45"/>
+                        <GradientStop Color="#00060506" Offset="1"/>
+                    </RadialGradientBrush>
+                </Border.Background>
+            </Border>
+
+            <!-- Top Obsidian Header + TV Connection Strip -->
+            <Border Grid.Row="0" Background="#0D0C0F" BorderBrush="#26E5B95C" BorderThickness="0,0,0,1" Padding="18,0">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Border CornerRadius="10" BorderBrush="#66E5B95C" BorderThickness="1" Width="38" Height="38" ClipToBounds="True">
+                            <Image Source="pack://application:,,,/Assets/logo.jpg" Stretch="UniformToFill"/>
+                        </Border>
+                        <StackPanel Margin="11,0,0,0" VerticalAlignment="Center">
+                            <TextBlock Text="Castly" FontSize="16" FontWeight="Bold" Foreground="#F8F4EE"/>
+                            <TextBlock Text="BY RAHUL ROSHIYA • LAPTOP" FontSize="9.5" FontWeight="Bold" Foreground="#E5B95C"/>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <!-- Quick TV Connect Bar -->
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center" WindowChrome.IsHitTestVisibleInChrome="True">
+                        <Button x:Name="BtnScanTvs" Content="Scan TVs" Style="{StaticResource ObsidianButton}" Padding="12,7" Click="BtnScanTvs_Click"/>
+                        <ComboBox x:Name="CmbTvs"
+                                  Width="190"
+                                  Margin="8,0,0,0"
+                                  Padding="8,5"
+                                  Background="#17151A"
+                                  Foreground="#F8F4EE"
+                                  BorderBrush="#3AE5B95C"
+                                  SelectionChanged="CmbTvs_SelectionChanged">
+                            <ComboBox.ItemContainerStyle>
+                                <Style TargetType="ComboBoxItem">
+                                    <Setter Property="Background" Value="#141217"/>
+                                    <Setter Property="Foreground" Value="#F8F4EE"/>
+                                    <Setter Property="Padding" Value="10,7"/>
+                                </Style>
+                            </ComboBox.ItemContainerStyle>
+                        </ComboBox>
+                        <TextBox x:Name="TxtTvIp"
+                                 Style="{StaticResource ObsidianTextBox}"
+                                 Width="136"
+                                 Margin="8,0,0,0"
+                                 Text="10.168.188.246"
+                                 ToolTip="Smart TV IP Address"/>
+                        <Button x:Name="BtnConnectTv" Content="Connect" Style="{StaticResource GoldButton}" Margin="8,0,0,0" Padding="14,7" Click="BtnConnectTv_Click"/>
+
+                        <Border x:Name="BadgeConnState" Margin="12,0,0,0" CornerRadius="99" Padding="10,5" Background="#1D1B21" BorderBrush="#339D988E" BorderThickness="1">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <Ellipse x:Name="DotConnState" Width="7" Height="7" Fill="#9D988E" Margin="0,0,6,0"/>
+                                <TextBlock x:Name="TxtConnState" Text="Not Connected" FontSize="11" FontWeight="SemiBold" Foreground="#D7D2C8"/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- Window Controls -->
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" WindowChrome.IsHitTestVisibleInChrome="True">
+                        <Button Content="—" Width="34" Height="30" Style="{StaticResource ObsidianButton}" Padding="0" Margin="0,0,6,0" Click="BtnMinimize_Click"/>
+                        <Button x:Name="BtnMaximize" Content="□" Width="34" Height="30" Style="{StaticResource ObsidianButton}" Padding="0" Margin="0,0,6,0" Click="BtnMaximize_Click"/>
+                        <Button Content="✕" Width="34" Height="30" Style="{StaticResource EmberButton}" Padding="0" Click="BtnClose_Click"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Main Content Split: Sidebar Navigation + Tab Workspace -->
+            <Grid Grid.Row="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="222"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Left Navigation + Live TV Health HUD -->
+                <Border Grid.Column="0" Background="#0A090B" BorderBrush="#22E5B95C" BorderThickness="0,0,1,0" Padding="14,18">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <StackPanel Grid.Row="0">
+                            <TextBlock Text="STUDIO SUITE" FontSize="10" FontWeight="Bold" Foreground="#7D776E" Margin="8,0,0,10"/>
+                            <RadioButton x:Name="TabMirror" Content="Screen Mirror" Style="{StaticResource NavTabRadio}" IsChecked="True" Checked="NavTab_Checked"/>
+                            <RadioButton x:Name="TabCast" Content="Video &amp; Link Cast" Style="{StaticResource NavTabRadio}" Checked="NavTab_Checked"/>
+                            <RadioButton x:Name="TabDrive" Content="Drive &amp; Send APK" Style="{StaticResource NavTabRadio}" Checked="NavTab_Checked"/>
+                            <RadioButton x:Name="TabRemote" Content="Remote &amp; Apps" Style="{StaticResource NavTabRadio}" Checked="NavTab_Checked"/>
+                        </StackPanel>
+
+                        <!-- Live TV Health Card -->
+                        <Border Grid.Row="2" Style="{StaticResource GlassCard}" Padding="13">
+                            <StackPanel>
+                                <TextBlock Text="LIVE TV STATUS" FontSize="10" FontWeight="Bold" Foreground="#E5B95C"/>
+                                <TextBlock x:Name="TxtHudTvName" Text="No TV Paired" FontSize="14" FontWeight="Bold" Margin="0,4,0,6" TextTrimming="CharacterEllipsis"/>
+                                <TextBlock x:Name="TxtHudStats" Text="RAM: --  •  Free: --" FontSize="11.5" Foreground="#B4B0A6"/>
+                                <TextBlock x:Name="TxtHudMode" Text="Aspect: Fit  •  Audio: Both" FontSize="11.5" Foreground="#2ECC8F" Margin="0,4,0,10"/>
+                                <Button Content="1-Tap Speedup RAM" Style="{StaticResource ObsidianButton}" Padding="10,7" Click="BtnSpeedup_Click"/>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </Border>
+
+                <!-- Tab Workspace Panels -->
+                <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto" Padding="24,20">
+                    <Grid>
+                        <!-- TAB 1: MIRROR -->
+                        <StackPanel x:Name="PanelMirror" Visibility="Visible">
+                            <TextBlock Text="Zero-Lag Laptop Screen Mirror" FontSize="22" FontWeight="Bold"/>
+                            <TextBlock Text="Stream your full Windows display &amp; system audio directly to Castly TV over local Wi-Fi or Hotspot." FontSize="13" Foreground="#9D988E" Margin="0,4,0,18"/>
+
+                            <Border Style="{StaticResource GlassCard}" Margin="0,0,0,14">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel>
+                                        <TextBlock x:Name="TxtMirrorStatusTitle" Text="Ready to Mirror Desktop" FontSize="17" FontWeight="Bold" Foreground="#F5DC93"/>
+                                        <TextBlock x:Name="TxtMirrorStatsLine" Text="UDP H.264 Hardware Decode on TV • Audio synced via WASAPI Loopback" FontSize="12.5" Foreground="#B4B0A6" Margin="0,5,0,0"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                        <Button x:Name="BtnMirrorStart" Content="Start Screen Mirror" Style="{StaticResource GoldButton}" Padding="20,12" Click="BtnMirrorStart_Click"/>
+                                        <Button x:Name="BtnMirrorStop" Content="Stop Mirror" Style="{StaticResource EmberButton}" Margin="10,0,0,0" Padding="16,12" Visibility="Collapsed" Click="BtnMirrorStop_Click"/>
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+
+                            <!-- Quality & Game Mode Presets -->
+                            <Border Style="{StaticResource GlassCard}" Margin="0,0,0,14">
+                                <StackPanel>
+                                    <TextBlock Text="STREAM QUALITY &amp; LATENCY PRESET" FontSize="11" FontWeight="Bold" Foreground="#E5B95C" Margin="0,0,0,10"/>
+                                    <UniformGrid Columns="3" Margin="0,0,0,14">
+                                        <RadioButton x:Name="PresetBalanced" Content="Balanced (720p • 30fps)" Style="{StaticResource AudioPillRadio}" IsChecked="True"/>
+                                        <RadioButton x:Name="PresetCinema" Content="Cinema HD (1080p • 30fps)" Style="{StaticResource AudioPillRadio}"/>
+                                        <RadioButton x:Name="PresetGame" Content="Game Low-Lag (720p • 60fps)" Style="{StaticResource AudioPillRadio}" Margin="0"/>
+                                    </UniformGrid>
+
+                                    <WrapPanel Orientation="Horizontal" Margin="0,4,0,0">
+                                        <CheckBox x:Name="ChkMirrorAudio" Content="Include Laptop System Audio (Desktop Sound)" IsChecked="True" Foreground="#F8F4EE" FontSize="13" Margin="0,0,22,8"/>
+                                        <CheckBox x:Name="ChkMirrorFill" Content="TV Full Screen (Fill Aspect)" Foreground="#F8F4EE" FontSize="13" Margin="0,0,22,8" Click="ChkFill_Click"/>
+                                        <CheckBox x:Name="ChkLowLatency" Content="TV Game Low-Latency Mode" Foreground="#F8F4EE" FontSize="13" Margin="0,0,22,8" Click="ChkLowLatency_Click"/>
+                                        <CheckBox x:Name="ChkPrivacyCurtain" Content="Privacy Curtain (Black TV Screen)" Foreground="#F8F4EE" FontSize="13" Margin="0,0,0,8" Click="ChkPrivacy_Click"/>
+                                    </WrapPanel>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Audio Routing & Mirror Engine Setup -->
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Border Grid.Column="0" Style="{StaticResource GlassCard}" Margin="0,0,7,0">
+                                    <StackPanel>
+                                        <TextBlock Text="SOUND OUTPUT SELECTOR" FontSize="11" FontWeight="Bold" Foreground="#E5B95C" Margin="0,0,0,10"/>
+                                        <WrapPanel>
+                                            <RadioButton x:Name="AudioBoth1" Content="Both Devices" Style="{StaticResource AudioPillRadio}" IsChecked="True" Margin="0,0,8,8" Tag="0" Click="AudioRoute_Click"/>
+                                            <RadioButton x:Name="AudioTv1" Content="TV Only" Style="{StaticResource AudioPillRadio}" Margin="0,0,8,8" Tag="1" Click="AudioRoute_Click"/>
+                                            <RadioButton x:Name="AudioPrivate1" Content="Private Mute TV" Style="{StaticResource AudioPillRadio}" Margin="0,0,8,8" Tag="2" Click="AudioRoute_Click"/>
+                                            <RadioButton x:Name="AudioMute1" Content="Mute All" Style="{StaticResource AudioPillRadio}" Margin="0,0,0,8" Tag="3" Click="AudioRoute_Click"/>
+                                        </WrapPanel>
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Grid.Column="1" Style="{StaticResource GlassCard}" Margin="7,0,0,0">
+                                    <StackPanel>
+                                        <TextBlock Text="MIRROR ENCODER ENGINE" FontSize="11" FontWeight="Bold" Foreground="#E5B95C" Margin="0,0,0,6"/>
+                                        <TextBlock x:Name="TxtEnginePath" Text="Checking local H.264 capture engine..." FontSize="12" Foreground="#B4B0A6" TextWrapping="Wrap" Margin="0,0,0,10"/>
+                                        <Button x:Name="BtnSetupEngine" Content="1-Tap Install Engine (FFmpeg)" Style="{StaticResource ObsidianButton}" Visibility="Collapsed" Click="BtnSetupEngine_Click"/>
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+                        </StackPanel>
+
+                        <!-- TAB 2: CAST MOVIES & LINKS -->
+                        <StackPanel x:Name="PanelCast" Visibility="Collapsed">
+                            <TextBlock Text="Video &amp; Link Caster (Lock / Minimize Safe)" FontSize="22" FontWeight="Bold"/>
+                            <TextBlock Text="Pick a laptop movie or paste any MP4/HLS/video URL — TV plays it directly on hardware so you can minimize or lock your laptop." FontSize="13" Foreground="#9D988E" Margin="0,4,0,18"/>
+
+                            <Border Style="{StaticResource GlassCard}" Margin="0,0,0,14">
+                                <StackPanel>
+                                    <TextBlock Text="CAST LAPTOP VIDEO FILE" FontSize="11" FontWeight="Bold" Foreground="#E5B95C" Margin="0,0,0,8"/>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBox x:Name="TxtLocalVideoPath" Style="{StaticResource ObsidianTextBox}" IsReadOnly="True" Text="Pick any .mp4, .mkv, .webm, or .mov movie on your laptop..."/>
+                                        <Button Grid.Column="1" Content="Browse &amp; Cast Movie" Style="{StaticResource GoldButton}" Margin="10,0,0,0" Click="BtnBrowseCastVideo_Click"/>
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Style="{StaticResource GlassCard}" Margin="0,0,0,14">
+                                <StackPanel>
+                                    <TextBlock Text="CAST ONLINE STREAM / VIDEO URL" FontSize="11" FontWeight="Bold" Foreground="#E5B95C" Margin="0,0,0,8"/>
+                                    <TextBox x:Name="TxtCastTitle" Style="{StaticResource ObsidianTextBox}" Margin="0,0,0,8" Text="Laptop Cinema Cast" ToolTip="Display Title on TV"/>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBox x:Name="TxtCastUrl" Style="{StaticResource ObsidianTextBox}" Text="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"/>
+                                        <Button Grid.Column="1" Content="Play URL on TV" Style="{StaticResource GoldButton}" Margin="10,0,0,0" Click="BtnCastUrl_Click"/>
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Style="{StaticResource GlassCard}">
+                                <StackPanel>
+                                    <Grid Margin="0,0,0,8">
+                                        <TextBlock x:Name="TxtCastNowPlaying" Text="TV Player Idle" FontSize="15" FontWeight="Bold" Foreground="#F5DC93"/>
+                                        <TextBlock x:Name="TxtCastTime" Text="00:00 / 00:00" HorizontalAlignment="Right" FontSize="12.5" FontWeight="SemiBold" Foreground="#E5B95C"/>
+                                    </Grid>
+                                    <Slider x:Name="SliderSeek" Minimum="0" Maximum="1000" Value="0" Margin="0,2,0,12" PreviewMouseLeftButtonDown="SliderSeek_MouseDown" PreviewMouseLeftButtonUp="SliderSeek_MouseUp"/>
+                                    <WrapPanel>
+                                        <Button Content="Resume" Style="{StaticResource ObsidianButton}" Margin="0,0,8,8" Click="BtnCastResume_Click"/>
+                                        <Button Content="Pause" Style="{StaticResource ObsidianButton}" Margin="0,0,8,8" Click="BtnCastPause_Click"/>
+                                        <Button Content="Stop Cast" Style="{StaticResource EmberButton}" Margin="0,0,8,8" Click="BtnCastStop_Click"/>
+                                        <Button Content="Toggle Fit / Fill" Style="{StaticResource ObsidianButton}" Margin="0,0,8,8" Click="BtnToggleAspect_Click"/>
+                                        <Button Content="Sync Beep" Style="{StaticResource ObsidianButton}" Margin="0,0,0,8" Click="BtnSyncBeep_Click"/>
+                                    </WrapPanel>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+
+                        <!-- TAB 3: DRIVE & QUICK SEND -->
+                        <StackPanel x:Name="PanelDrive" Visibility="Collapsed" AllowDrop="True" Drop="PanelDrive_Drop" DragOver="PanelDrive_DragOver">
+                            <TextBlock Text="Laptop-as-TV-Drive &amp; Quick File/APK Sender" FontSize="22" FontWeight="Bold"/>
+                            <TextBlock Text="Stream movies straight from laptop folders using zero TV space, or upload APKs/photos cleanly to TV storage." FontSize="13" Foreground="#9D988E" Margin="0,4,0,18"/>
+
+                            <Border Style="{StaticResource GlassCard}" Margin="0,0,0,14">
+                                <StackPanel>
+                                    <Grid Margin="0,0,0,10">
+                                        <StackPanel>
+                                            <TextBlock Text="LAPTOP-AS-TV-DRIVE (PORT 8925 — ZERO TV SPACE)" FontSize="11" FontWeight="Bold" Foreground="#E5B95C"/>
+                                            <TextBlock x:Name="TxtDriveSummary" Text="0 files shared in Laptop Drive" FontSize="12.5" Foreground="#B4B0A6" Margin="0,3,0,0"/>
+                                        </StackPanel>
+                                        <Button Content="Open Drive on TV" HorizontalAlignment="Right" Style="{StaticResource GoldButton}" Click="BtnOpenDriveOnTv_Click"/>
+                                    </Grid>
+
+                                    <WrapPanel Margin="0,0,0,10">
+                                        <Button Content="Add Files to Drive" Style="{StaticResource ObsidianButton}" Margin="0,0,8,0" Click="BtnAddDriveFiles_Click"/>
+                                        <Button Content="Share Entire Folder" Style="{StaticResource ObsidianButton}" Margin="0,0,8,0" Click="BtnAddDriveFolder_Click"/>
+                                        <Button Content="Clear Shared List" Style="{StaticResource ObsidianButton}" Click="BtnClearDrive_Click"/>
+                                    </WrapPanel>
+
+                                    <ListBox x:Name="LstDriveFiles"
+                                             Height="145"
+                                             Background="#0B0A0D"
+                                             Foreground="#F8F4EE"
+                                             BorderBrush="#33E5B95C"
+                                             BorderThickness="1">
+                                        <ListBox.ItemTemplate>
+                                            <DataTemplate>
+                                                <Grid Margin="4,3">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*"/>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                                                    <TextBlock Grid.Column="1" Text="{Binding SizeText}" Foreground="#E5B95C" Margin="14,0,0,0"/>
+                                                </Grid>
+                                            </DataTemplate>
+                                        </ListBox.ItemTemplate>
+                                    </ListBox>
+                                </StackPanel>
+                            </Border>
+
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="1.2*"/>
+                                    <ColumnDefinition Width="0.8*"/>
+                                </Grid.ColumnDefinitions>
+                                <Border Grid.Column="0" Style="{StaticResource GlassCard}" Margin="0,0,7,0">
+                                    <StackPanel>
+                                        <TextBlock Text="QUICK SEND APK / PHOTO / FILE TO TV" FontSize="11" FontWeight="Bold" Foreground="#E5B95C" Margin="0,0,0,6"/>
+                                        <TextBlock x:Name="TxtUploadStorageNote" Text="Drag &amp; drop any .apk, image, or file here, or pick below." FontSize="12" Foreground="#B4B0A6" Margin="0,0,0,10"/>
+                                        <WrapPanel Margin="0,0,0,10">
+                                            <Button Content="Send APK" Style="{StaticResource GoldButton}" Margin="0,0,8,8" Click="BtnSendApk_Click"/>
+                                            <Button Content="Send Photo" Style="{StaticResource ObsidianButton}" Margin="0,0,8,8" Click="BtnSendPhoto_Click"/>
+                                            <Button Content="Send File" Style="{StaticResource ObsidianButton}" Margin="0,0,0,8" Click="BtnSendAnyFile_Click"/>
+                                        </WrapPanel>
+                                        <ProgressBar x:Name="PbUpload" Height="7" Minimum="0" Maximum="100" Value="0" Background="#1E1C22" Foreground="#2ECC8F" Visibility="Collapsed"/>
+                                        <TextBlock x:Name="TxtUploadStatus" Text="" FontSize="12" Foreground="#2ECC8F" Margin="0,6,0,0"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Grid.Column="1" Style="{StaticResource GlassCard}" Margin="7,0,0,0">
+                                    <StackPanel>
+                                        <TextBlock Text="TV TOOLS &amp; CLEANER" FontSize="11" FontWeight="Bold" Foreground="#E5B95C" Margin="0,0,0,10"/>
+                                        <Button Content="Open TV Storage Vault" Style="{StaticResource ObsidianButton}" Margin="0,0,0,8" Click="BtnOpenVault_Click"/>
+                                        <Button Content="1-Tap TV RAM Speedup" Style="{StaticResource ObsidianButton}" Margin="0,0,0,8" Click="BtnSpeedup_Click"/>
+                                        <Button Content="Toggle TV Stats HUD" Style="{StaticResource ObsidianButton}" Click="BtnToggleHud_Click"/>
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+                        </StackPanel>
+
+                        <!-- TAB 4: REMOTE & KEYBOARD & TV APPS -->
+                        <StackPanel x:Name="PanelRemote" Visibility="Collapsed">
+                            <TextBlock Text="Laptop Keyboard, Air Mouse &amp; TV App Launcher" FontSize="22" FontWeight="Bold"/>
+                            <TextBlock Text="Type text straight into your TV with your laptop keyboard, control D-Pad/volume, or launch any TV app." FontSize="13" Foreground="#9D988E" Margin="0,4,0,18"/>
+
+                            <!-- Type Text to TV -->
+                            <Border Style="{StaticResource GlassCard}" Margin="0,0,0,14">
+                                <StackPanel>
+                                    <TextBlock Text="TYPE DIRECTLY ON TV (PRESS ENTER TO SEND)" FontSize="11" FontWeight="Bold" Foreground="#E5B95C" Margin="0,0,0,8"/>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBox x:Name="TxtTypeToTv" Style="{StaticResource ObsidianTextBox}" KeyDown="TxtTypeToTv_KeyDown"/>
+                                        <Button Grid.Column="1" Content="Send to TV" Style="{StaticResource GoldButton}" Margin="10,0,0,0" Click="BtnSendTypeText_Click"/>
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+
+                            <Grid Margin="0,0,0,14">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <!-- D-Pad & Volume -->
+                                <Border Grid.Column="0" Style="{StaticResource GlassCard}" Margin="0,0,7,0">
+                                    <StackPanel>
+                                        <TextBlock Text="SMART TV REMOTE &amp; VOLUME" FontSize="11" FontWeight="Bold" Foreground="#E5B95C" Margin="0,0,0,10"/>
+                                        <Grid HorizontalAlignment="Center" Margin="0,0,0,12">
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="Auto"/>
+                                                <RowDefinition Height="Auto"/>
+                                                <RowDefinition Height="Auto"/>
+                                            </Grid.RowDefinitions>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="72"/>
+                                                <ColumnDefinition Width="72"/>
+                                                <ColumnDefinition Width="72"/>
+                                            </Grid.ColumnDefinitions>
+                                            <Button Grid.Row="0" Grid.Column="1" Content="▲" Style="{StaticResource ObsidianButton}" Margin="3" Tag="up" Click="NavKey_Click"/>
+                                            <Button Grid.Row="1" Grid.Column="0" Content="◀" Style="{StaticResource ObsidianButton}" Margin="3" Tag="left" Click="NavKey_Click"/>
+                                            <Button Grid.Row="1" Grid.Column="1" Content="OK" Style="{StaticResource GoldButton}" Margin="3" Tag="ok" Click="NavKey_Click"/>
+                                            <Button Grid.Row="1" Grid.Column="2" Content="▶" Style="{StaticResource ObsidianButton}" Margin="3" Tag="right" Click="NavKey_Click"/>
+                                            <Button Grid.Row="2" Grid.Column="1" Content="▼" Style="{StaticResource ObsidianButton}" Margin="3" Tag="down" Click="NavKey_Click"/>
+                                        </Grid>
+                                        <WrapPanel HorizontalAlignment="Center" Margin="0,0,0,10">
+                                            <Button Content="Back" Style="{StaticResource ObsidianButton}" Margin="3" Tag="back" Click="NavKey_Click"/>
+                                            <Button Content="Home" Style="{StaticResource ObsidianButton}" Margin="3" Tag="home" Click="NavKey_Click"/>
+                                            <Button Content="Fit/Fill" Style="{StaticResource ObsidianButton}" Margin="3" Click="BtnToggleAspect_Click"/>
+                                            <Button Content="Mute" Style="{StaticResource ObsidianButton}" Margin="3" Tag="mute" Click="NavKey_Click"/>
+                                        </WrapPanel>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="Volume" VerticalAlignment="Center" Foreground="#B4B0A6" Margin="0,0,10,0"/>
+                                            <Slider x:Name="SliderVolume" Grid.Column="1" Minimum="0" Maximum="100" Value="50" PreviewMouseLeftButtonUp="SliderVolume_MouseUp"/>
+                                            <TextBlock x:Name="TxtVolumePct" Grid.Column="2" Text="50%" Width="38" TextAlignment="Right" Foreground="#E5B95C"/>
+                                        </Grid>
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- Trackpad Air Mouse -->
+                                <Border Grid.Column="1" Style="{StaticResource GlassCard}" Margin="7,0,0,0">
+                                    <StackPanel>
+                                        <TextBlock Text="AIR MOUSE TRACKPAD" FontSize="11" FontWeight="Bold" Foreground="#E5B95C" Margin="0,0,0,8"/>
+                                        <Border x:Name="TouchpadArea"
+                                                Height="170"
+                                                Background="#0A090D"
+                                                BorderBrush="#4CE5B95C"
+                                                BorderThickness="1"
+                                                CornerRadius="12"
+                                                Cursor="Hand"
+                                                MouseMove="TouchpadArea_MouseMove"
+                                                MouseLeftButtonUp="TouchpadArea_MouseUp"
+                                                MouseLeave="TouchpadArea_MouseLeave">
+                                            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" IsHitTestVisible="False">
+                                                <TextBlock Text="Move Cursor Here" FontSize="15" FontWeight="Bold" HorizontalAlignment="Center" Foreground="#F5DC93"/>
+                                                <TextBlock Text="Glide to move TV pointer • Click to tap" FontSize="11.5" HorizontalAlignment="Center" Foreground="#88837B" Margin="0,4,0,0"/>
+                                            </StackPanel>
+                                        </Border>
+                                        <Button Content="Tap Click on TV" Style="{StaticResource ObsidianButton}" Margin="0,10,0,0" Click="BtnMouseClick_Click"/>
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+
+                            <!-- Installed TV Apps -->
+                            <Border Style="{StaticResource GlassCard}">
+                                <StackPanel>
+                                    <Grid Margin="0,0,0,10">
+                                        <TextBlock Text="INSTALLED SMART TV APPS (1-CLICK LAUNCH)" FontSize="11" FontWeight="Bold" Foreground="#E5B95C" VerticalAlignment="Center"/>
+                                        <Button Content="Refresh TV Apps" HorizontalAlignment="Right" Style="{StaticResource ObsidianButton}" Padding="10,6" Click="BtnRefreshApps_Click"/>
+                                    </Grid>
+                                    <ItemsControl x:Name="IcTvApps">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <WrapPanel/>
+                                            </ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Button Content="{Binding Label}" Tag="{Binding Package}" Style="{StaticResource ObsidianButton}" Margin="0,0,8,8" Click="BtnLaunchTvApp_Click"/>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </Grid>
+                </ScrollViewer>
+            </Grid>
+
+            <!-- Bottom Status Footer -->
+            <Border Grid.Row="2" Background="#0A090B" BorderBrush="#22E5B95C" BorderThickness="0,1,0,0" Padding="18,0">
+                <Grid>
+                    <TextBlock x:Name="TxtFooterMessage" Text="Ready — Click Scan TVs or Connect to your Smart TV IP." FontSize="11.5" Foreground="#B4B0A6" VerticalAlignment="Center"/>
+                    <TextBlock HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="11" Foreground="#E5B95C" Cursor="Hand" MouseLeftButtonUp="TxtInstagram_Click" Text="Crafted by Rahul Roshiya • Instagram @r0shiya.rahul"/>
+                </Grid>
+            </Border>
+
+            <!-- Animated Brand Launch Intro Overlay -->
+            <Border x:Name="IntroOverlay" Grid.RowSpan="3" Background="#060506" MouseLeftButtonUp="IntroOverlay_Click">
+                <StackPanel x:Name="IntroCard" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <StackPanel.RenderTransform>
+                        <ScaleTransform x:Name="IntroScale" ScaleX="0.86" ScaleY="0.86" CenterX="70" CenterY="70"/>
+                    </StackPanel.RenderTransform>
+                    <Border CornerRadius="24" BorderBrush="#99E5B95C" BorderThickness="1.5" Width="136" Height="136" ClipToBounds="True" HorizontalAlignment="Center">
+                        <Image Source="pack://application:,,,/Assets/logo.jpg" Stretch="UniformToFill"/>
+                    </Border>
+                    <TextBlock Text="Castly" FontSize="36" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,16,0,2" Foreground="#F8F4EE"/>
+                    <TextBlock Text="BY RAHUL ROSHIYA • LAPTOP STUDIO" FontSize="12" FontWeight="Bold" HorizontalAlignment="Center" Foreground="#E5B95C"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

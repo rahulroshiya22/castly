@@ -5,6 +5,7 @@ import {
   Copy,
   Download,
   Instagram,
+  Laptop,
   Menu,
   QrCode,
   Shield,
@@ -27,6 +28,7 @@ import QrDownloadModal from '@/components/QrDownloadModal';
 import {
   INSTAGRAM_HANDLE,
   INSTAGRAM_URL,
+  LAPTOP_EXE_URL,
   MODE_SPECS,
   PHONE_APK_PATH,
   SHOWCASE_VISUALS,
@@ -415,11 +417,11 @@ export default function App() {
                 Direct Signed Builds
               </span>
               <h2 className="mt-2 text-3xl font-extrabold text-[#F8F6F0] sm:text-4xl">
-                Install Castly BY RAHUL ROSHIYA on Phone &amp; Smart TV
+                Install Castly BY RAHUL ROSHIYA on Phone, Laptop &amp; Smart TV
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
               <div className="luxury-glass luxury-gold-border flex flex-col justify-between rounded-3xl p-7">
                 <div>
                   <div className="flex items-center justify-between">
@@ -432,7 +434,7 @@ export default function App() {
                   </div>
                   <h3 className="mt-5 text-2xl font-extrabold text-[#F8F6F0]">Phone Sender App</h3>
                   <p className="mt-2 text-sm text-[#B4B0A6]">
-                    Material 3 Obsidian-Gold UI with Dynamic Status Pill, Magnetic Cast Dial, Lock-Safe Video Casting, 4-Way Audio Routing &amp; Finger Trackpad.
+                    Obsidian-Gold UI with zero-lag screen mirror, lock-safe video casting, Phone-as-TV-Drive, Private Night audio boost &amp; Voice Remote.
                   </p>
                 </div>
                 <div className="mt-6 flex flex-wrap gap-3">
@@ -446,6 +448,31 @@ export default function App() {
                     <QrCode className="h-4 w-4 text-[#E5B95C]" />
                     <span>QR</span>
                   </ObsidianButton>
+                </div>
+              </div>
+
+              <div className="luxury-glass flex flex-col justify-between rounded-3xl border border-[#2ECC8F]/35 p-7">
+                <div>
+                  <div className="flex items-center justify-between">
+                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[#2ECC8F]/15 text-[#2ECC8F]">
+                      <Laptop className="h-5 w-5" />
+                    </span>
+                    <span className="rounded-full border border-[#2ECC8F]/40 bg-[#2ECC8F]/10 px-3 py-1 text-[11px] font-bold text-[#2ECC8F]">
+                      Windows 10 / 11 (.exe)
+                    </span>
+                  </div>
+                  <h3 className="mt-5 text-2xl font-extrabold text-[#F8F6F0]">Laptop Studio App</h3>
+                  <p className="mt-2 text-sm text-[#B4B0A6]">
+                    Standalone Windows app for desktop screen &amp; system audio mirroring, local movie casting, Laptop-as-TV-Drive, keyboard typing &amp; APK uploads.
+                  </p>
+                </div>
+                <div className="mt-6 flex flex-wrap gap-3">
+                  <a href={LAPTOP_EXE_URL} download="Castly-Laptop.exe" className="flex-1">
+                    <ObsidianButton variant="glass" className="w-full">
+                      <Download className="h-4 w-4 text-[#2ECC8F]" />
+                      <span>Download Windows EXE</span>
+                    </ObsidianButton>
+                  </a>
                 </div>
               </div>
 
