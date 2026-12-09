@@ -112,8 +112,8 @@ export default function App() {
                 className="h-9 w-9 rounded-xl border border-[#E5B95C]/40 object-cover"
               />
               <div className="leading-tight">
-                <div className="text-sm font-extrabold tracking-tight text-[#F8F6F0]">Mirror</div>
-                <div className="text-[10px] font-bold tracking-[0.18em] text-[#E5B95C]">BY RAHUL</div>
+                <div className="text-sm font-extrabold tracking-tight text-[#F8F6F0]">Castly</div>
+                <div className="text-[10px] font-bold tracking-[0.18em] text-[#E5B95C]">BY RAHUL ROSHIYA</div>
               </div>
             </a>
 
@@ -282,7 +282,7 @@ export default function App() {
                 </div>
 
                 <div className="mt-7 flex flex-wrap items-center gap-3">
-                  <a href={PHONE_APK_PATH} download="MirrorByRahul-Phone.apk">
+                  <a href={PHONE_APK_PATH} download="Castly-Phone.apk">
                     <ObsidianButton>
                       <Smartphone className="h-4 w-4" />
                       <span>Download Phone APK</span>
@@ -436,7 +436,7 @@ export default function App() {
                   </p>
                 </div>
                 <div className="mt-6 flex flex-wrap gap-3">
-                  <a href={PHONE_APK_PATH} download="MirrorByRahul-Phone.apk" className="flex-1">
+                  <a href={PHONE_APK_PATH} download="Castly-Phone.apk" className="flex-1">
                     <ObsidianButton className="w-full">
                       <Download className="h-4 w-4" />
                       <span>Download Phone APK</span>
@@ -465,7 +465,7 @@ export default function App() {
                   </p>
                 </div>
                 <div className="mt-6 flex flex-wrap gap-3">
-                  <a href={TV_APK_PATH} download="MirrorByRahul-TV.apk" className="flex-1">
+                  <a href={TV_APK_PATH} download="Castly-TV.apk" className="flex-1">
                     <ObsidianButton variant="glass" className="w-full">
                       <Download className="h-4 w-4 text-[#E5B95C]" />
                       <span>Download TV APK</span>
@@ -535,7 +535,7 @@ export default function App() {
         <div className="luxury-glass fixed inset-x-3 bottom-3 z-40 flex items-center justify-between gap-2 rounded-full px-3 py-2 md:hidden">
           <a
             href={PHONE_APK_PATH}
-            download="MirrorByRahul-Phone.apk"
+            download="Castly-Phone.apk"
             className="bg-gold-metallic flex-1 rounded-full px-4 py-2 text-center text-xs font-bold text-[#060506]"
           >
             Download APK
