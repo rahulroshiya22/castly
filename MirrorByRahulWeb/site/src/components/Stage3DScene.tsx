@@ -174,10 +174,10 @@ function LuxuryHardwareFallback({ mode }: { mode: CastModeKey }) {
   const spec = MODE_SPECS[mode];
   const imgSrc =
     mode === 'cast'
-      ? '/assets/showcase/hero-stage.jpg'
+      ? './assets/showcase/hero-stage.jpg'
       : mode === 'mirror'
-        ? '/assets/showcase/touch-mirror.jpg'
-        : '/assets/showcase/quick-send.jpg';
+        ? './assets/showcase/touch-mirror.jpg'
+        : './assets/showcase/quick-send.jpg';
 
   return (
     <div className="luxury-glass luxury-gold-border relative h-[360px] w-full overflow-hidden rounded-3xl sm:h-[430px]">
@@ -210,7 +210,7 @@ function LuxuryHardwareFallback({ mode }: { mode: CastModeKey }) {
           <div className="mt-0.5 text-xs text-[#D8D4CA]">{spec.highlight}</div>
         </div>
         <img
-          src="/assets/logo.png"
+          src="./assets/logo.png"
           alt="Castly BY RAHUL ROSHIYA"
           className="h-11 w-11 shrink-0 rounded-xl border border-[#E5B95C]/50 object-cover shadow-lg"
         />

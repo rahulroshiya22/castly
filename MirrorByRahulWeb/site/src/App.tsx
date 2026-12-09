@@ -107,7 +107,7 @@ export default function App() {
           <div className="luxury-glass mx-auto flex max-w-6xl items-center justify-between rounded-full px-4 py-2.5 shadow-2xl">
             <a href="#hero" className="flex items-center gap-3">
               <img
-                src="/assets/logo.png"
+                src="./assets/logo.png"
                 alt="Castly BY RAHUL ROSHIYA"
                 className="h-9 w-9 rounded-xl border border-[#E5B95C]/40 object-cover"
               />
@@ -492,7 +492,7 @@ export default function App() {
             <div className="luxury-glass luxury-gold-border flex flex-col items-center justify-between gap-6 rounded-3xl p-8 md:flex-row">
               <div className="flex items-center gap-5">
                 <img
-                  src="/assets/logo.png"
+                  src="./assets/logo.png"
                   alt="Castly BY RAHUL ROSHIYA Crest"
                   className="h-20 w-20 rounded-2xl border border-[#E5B95C]/50 object-cover shadow-xl"
                 />

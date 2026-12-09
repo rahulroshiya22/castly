@@ -3,12 +3,14 @@
 </p>
 
 <p align="center">
-  <a href="../../releases/latest"><img src="docs/assets/btn-phone.svg" alt="Download Castly Phone APK" width="330" /></a>
+  <a href="https://github.com/rahulroshiya22/castly/releases/latest/download/Castly-Phone.apk"><img src="docs/assets/btn-phone.svg" alt="Download Castly Phone APK" width="330" /></a>
   &nbsp;&nbsp;&nbsp;
-  <a href="../../releases/latest"><img src="docs/assets/btn-tv.svg" alt="Download Castly TV APK" width="330" /></a>
+  <a href="https://github.com/rahulroshiya22/castly/releases/latest/download/Castly-TV.apk"><img src="docs/assets/btn-tv.svg" alt="Download Castly TV APK" width="330" /></a>
 </p>
 
 <p align="center">
+  <a href="https://rahulroshiya22.github.io/castly/"><img src="https://img.shields.io/badge/Official_Web-Live_on_GitHub_Pages-E5B95C?style=for-the-badge&logo=googlechrome&logoColor=060506" alt="Official Web Live on GitHub Pages" /></a>
+  <a href="https://github.com/rahulroshiya22/castly/releases/latest"><img src="https://img.shields.io/badge/Latest_Release-v1.0.0_Signed_APKs-2ECC8F?style=for-the-badge&logo=android&logoColor=white" alt="Latest Release APKs" /></a>
   <img src="https://img.shields.io/badge/Latency-Zero_Buffer_UDP-2ECC8F?style=for-the-badge&logo=lightning&logoColor=white" alt="Zero Buffer" />
   <img src="https://img.shields.io/badge/Playback-Lock_Phone_Safe-E5B95C?style=for-the-badge&logo=googleplay&logoColor=060506" alt="Lock Safe" />
   <img src="https://img.shields.io/badge/Night_Mode-200%25_Audio_Boost-FF4D2E?style=for-the-badge&logo=beats&logoColor=white" alt="Night Audio" />
@@ -23,8 +25,8 @@ Choose your device below to install the latest **Castly** release, completely fr
 
 | Application | Compatible With | Latest Release Download |
 | :--- | :--- | :--- |
-| **Castly Phone App** | All Android Phones | **[Latest Release Download](../../releases/latest)** &bull; [Direct APK (`Castly-Phone.apk`)](Castly-Phone.apk?raw=1) |
-| **Castly TV App** | Android TVs &amp; Smart TV Boxes | **[Latest Release Download](../../releases/latest)** &bull; [Direct APK (`Castly-TV.apk`)](Castly-TV.apk?raw=1) |
+| **Castly Phone App** | All Android Phones | **[Latest Release Page](https://github.com/rahulroshiya22/castly/releases/latest)** &bull; [Direct APK (`Castly-Phone.apk`)](https://github.com/rahulroshiya22/castly/releases/latest/download/Castly-Phone.apk) |
+| **Castly TV App** | Android TVs &amp; Smart TV Boxes | **[Latest Release Page](https://github.com/rahulroshiya22/castly/releases/latest)** &bull; [Direct APK (`Castly-TV.apk`)](https://github.com/rahulroshiya22/castly/releases/latest/download/Castly-TV.apk) |
 
 ---
 
@@ -78,7 +80,7 @@ Inside the Phone app, everything stays simple with four organized tabs:
 - **Will it slow down older or budget Smart TVs?**
   No. Castly is engineered specifically for low-RAM TVs and includes built-in **1-Tap TV Speedup** and **Cache/APK Cleaner** tools.
 - **Does it remove or alter my TV's original Miracast app?**
-  No. Castly runs side-by-side cleanly and even provides a shortcut button if you want to launch your TV's stock Miracast anytime.
+  No. Castly runs completely side-by-side under its own separate app name and launcher icon, leaving your TV's original Miracast untouched and keeping all controls cleanly inside your phone.
 
 ---
 

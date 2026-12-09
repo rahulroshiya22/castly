@@ -183,19 +183,19 @@ export const BENTO_FEATURES: FeatureBentoItem[] = [
 
 export const SHOWCASE_VISUALS = [
   {
-    src: '/assets/showcase/hero-stage.jpg',
+    src: './assets/showcase/hero-stage.jpg',
     tag: 'STUDIO CINEMA',
     title: 'Zero-Buffer Wireless Screen & Audio Cast',
     desc: 'Pair over Home Wi-Fi or 1-Phone Hotspot with flexible Both / TV / Phone sound splitting.',
   },
   {
-    src: '/assets/showcase/touch-mirror.jpg',
+    src: './assets/showcase/touch-mirror.jpg',
     tag: 'TOUCH TV IN PHONE',
     title: 'See TV Live & Control Every Tap From Phone',
     desc: 'Open TV apps, scroll websites, and type with your phone keyboard without reaching for a TV remote.',
   },
   {
-    src: '/assets/showcase/quick-send.jpg',
+    src: './assets/showcase/quick-send.jpg',
     tag: 'QUICK SEND & TV BROWSER',
     title: 'Ad-Free Browsing, Brave Switcher & Fast APK Transfer',
     desc: 'Check live TV storage space first, browse without ads, and push APKs, photos, or tools straight to TV.',
@@ -233,7 +233,7 @@ export const SETUP_STEPS: SetupStepItem[] = [
 export const FAQ_ITEMS = [
   {
     q: 'Does Castly BY RAHUL ROSHIYA replace or modify my TV built-in Miracast?',
-    a: 'No. Both Phone and TV apps install under their own standalone package identity, leaving your built-in Miracast untouched and even accessible from the TV standby screen.',
+    a: 'No. Both Phone and TV apps install under their own standalone package identity, leaving your TV built-in Miracast completely untouched as a separate app.',
   },
   {
     q: 'Do I need home Wi-Fi broadband for this to work?',
@@ -251,5 +251,5 @@ export const FAQ_ITEMS = [
 
 export const INSTAGRAM_HANDLE = '@r0shiya.rahul';
 export const INSTAGRAM_URL = 'https://www.instagram.com/r0shiya.rahul/';
-export const PHONE_APK_PATH = '/downloads/MirrorByRahul-Phone.apk';
-export const TV_APK_PATH = '/downloads/MirrorByRahul-TV.apk';
+export const PHONE_APK_PATH = './downloads/Castly-Phone.apk';
+export const TV_APK_PATH = './downloads/Castly-TV.apk';

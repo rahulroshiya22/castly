@@ -32,8 +32,13 @@ export default function QrDownloadModal({
   const fullUrl = useMemo(() => {
     const clean = host.trim().replace(/^https?:\/\//i, '').replace(/\/+$/, '') || '10.168.188.180:8090';
     const proto = typeof window !== 'undefined' && window.location.protocol === 'https:' ? 'https:' : 'http:';
-    const path = target === 'phone' ? PHONE_APK_PATH : target === 'tv' ? TV_APK_PATH : '/';
-    return `${proto}//${clean}${path}`;
+    const isLocalDefault = typeof window !== 'undefined' && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+    const baseSubpath = typeof window !== 'undefined' && !isLocalDefault
+      ? window.location.pathname.replace(/\/index\.html$/, '').replace(/\/+$/, '')
+      : '';
+    const rel = target === 'phone' ? PHONE_APK_PATH : target === 'tv' ? TV_APK_PATH : '';
+    const suffix = rel ? '/' + rel.replace(/^\.\//, '') : '/';
+    return `${proto}//${clean}${baseSubpath}${suffix}`;
   }, [host, target]);
 
   useEffect(() => {
