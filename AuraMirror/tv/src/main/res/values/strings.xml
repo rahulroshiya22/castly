@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Castly</string>
+    <string name="accessibility_desc">Allows your paired Castly phone app to navigate and type text on TV screens.</string>
+</resources>

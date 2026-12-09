@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="obsidian_bg">#070709</color>
+    <color name="charcoal_surface">#111115</color>
+    <color name="gold_primary">#DFBA62</color>
+    <color name="gold_bright">#F4DB95</color>
+    <color name="ivory_ink">#F5F2EB</color>
+    <color name="pewter_ink">#ADA89E</color>
+    <color name="emerald_live">#2ECC8F</color>
+    <color name="ruby_alert">#E05260</color>
+</resources>

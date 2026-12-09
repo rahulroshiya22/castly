@@ -1,0 +1,21 @@
+<resources>
+    <color name="background_dark">#FF1a1a2e</color>
+    <color name="background_card">#FF2d2d44</color>
+    <color name="accent_cyan">#FF00d2ff</color>
+    <color name="accent_green">#FF00e676</color>
+    <color name="accent_red">#FFff1744</color>
+    <color name="accent_yellow">#FFffc107</color>
+    <color name="accent_purple">#FFbb86fc</color>
+    <color name="text_primary">#FFFFFFFF</color>
+    <color name="text_secondary">#B3FFFFFF</color>
+    <color name="text_hint">#66FFFFFF</color>
+    <color name="surface">#FF252540</color>
+    <color name="focus_border">#FF00d2ff</color>
+    <color name="status_bar_bg">#CC0d0d1a</color>
+    <color name="gradient_start">#FF1a1a2e</color>
+    <color name="gradient_end">#FF16213e</color>
+    <color name="ram_used">#FFff6b6b</color>
+    <color name="ram_free">#FF51cf66</color>
+    <color name="storage_used">#FFffa726</color>
+    <color name="storage_free">#FF42a5f5</color>
+</resources>

@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#1a1a2e">
+
+    <!-- Path bar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:orientation="horizontal"
+        android:padding="4dp"
+        android:gravity="center_vertical"
+        android:background="#16213e">
+
+        <Button
+            android:id="@+id/btnBack"
+            android:layout_width="40dp"
+            android:layout_height="36dp"
+            android:text="←"
+            android:textColor="#FFFFFF"
+            android:textSize="18sp"
+            android:background="@drawable/bg_button"
+            android:focusable="true"
+            android:nextFocusRight="@id/tvCurrentPath" />
+
+        <TextView
+            android:id="@+id/tvCurrentPath"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="/sdcard"
+            android:textColor="#00d2ff"
+            android:textSize="14sp"
+            android:singleLine="true"
+            android:ellipsize="start"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp" />
+
+        <Button
+            android:id="@+id/btnShowQr"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:text="📱 QR Upload"
+            android:textColor="#00d2ff"
+            android:textSize="12sp"
+            android:background="@drawable/bg_button"
+            android:focusable="true"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp" />
+    </LinearLayout>
+
+    <!-- Storage shortcuts -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="32dp"
+        android:orientation="horizontal"
+        android:background="#0d1117"
+        android:gravity="center_vertical"
+        android:paddingStart="8dp">
+
+        <Button
+            android:id="@+id/btnSdcard"
+            android:layout_width="wrap_content"
+            android:layout_height="28dp"
+            android:text="📂 SDCard"
+            android:textColor="#FFFFFF"
+            android:textSize="11sp"
+            android:background="@drawable/bg_button"
+            android:focusable="true"
+            android:layout_marginEnd="6dp"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp" />
+
+        <Button
+            android:id="@+id/btnStorage"
+            android:layout_width="wrap_content"
+            android:layout_height="28dp"
+            android:text="💾 Storage"
+            android:textColor="#FFFFFF"
+            android:textSize="11sp"
+            android:background="@drawable/bg_button"
+            android:focusable="true"
+            android:layout_marginEnd="6dp"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp" />
+
+        <Button
+            android:id="@+id/btnDownloads"
+            android:layout_width="wrap_content"
+            android:layout_height="28dp"
+            android:text="⬇ Downloads"
+            android:textColor="#FFFFFF"
+            android:textSize="11sp"
+            android:background="@drawable/bg_button"
+            android:focusable="true"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp" />
+    </LinearLayout>
+
+    <!-- File list -->
+    <ListView
+        android:id="@+id/lvFiles"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:divider="#2d2d44"
+        android:dividerHeight="1dp"
+        android:focusable="true"
+        android:padding="4dp" />
+
+    <!-- Transfer status bar -->
+    <LinearLayout
+        android:id="@+id/layoutTransferStatus"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="#16213e"
+        android:padding="8dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/tvTransferStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Receiving file..."
+            android:textColor="#00d2ff"
+            android:textSize="12sp" />
+
+        <ProgressBar
+            android:id="@+id/progressTransfer"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="4dp"
+            android:layout_marginTop="4dp"
+            android:max="100"
+            android:progressDrawable="@drawable/bg_progress_bar" />
+    </LinearLayout>
+
+    <!-- QR Code overlay -->
+    <FrameLayout
+        android:id="@+id/layoutQrOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#CC000000"
+        android:visibility="gone"
+        android:clickable="true"
+        android:focusable="true">
+
+        <LinearLayout
+            android:layout_width="320dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:orientation="vertical"
+            android:background="#2d2d44"
+            android:padding="20dp"
+            android:gravity="center">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="📱 Upload Files from Phone"
+                android:textColor="#00d2ff"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <ImageView
+                android:id="@+id/ivQrCode"
+                android:layout_width="200dp"
+                android:layout_height="200dp"
+                android:layout_marginTop="16dp"
+                android:background="#FFFFFF"
+                android:padding="8dp" />
+
+            <TextView
+                android:id="@+id/tvQrUrl"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="http://192.168.1.1:8899"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Open this URL on your phone"
+                android:textColor="#80FFFFFF"
+                android:textSize="12sp" />
+
+            <Button
+                android:id="@+id/btnCloseQr"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:layout_marginTop="12dp"
+                android:text="Close"
+                android:textColor="#FFFFFF"
+                android:background="@drawable/bg_button"
+                android:focusable="true"
+                android:paddingStart="20dp"
+                android:paddingEnd="20dp" />
+        </LinearLayout>
+    </FrameLayout>
+</LinearLayout>

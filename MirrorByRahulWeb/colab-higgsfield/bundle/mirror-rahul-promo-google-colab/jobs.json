@@ -1,0 +1,263 @@
+{
+ "v": 1,
+ "manifest_id": "mirror-rahul-promo",
+ "manifest_tier": "standard",
+ "tiers": {
+  "draft": {
+   "min_vram_gb": 16,
+   "jobs": [
+    {
+     "id": "s01_still",
+     "kind": "still",
+     "shot": "s01",
+     "route": "still.klein_base",
+     "workflow": "workflows/draft/s01_still.api.json",
+     "files": []
+    },
+    {
+     "id": "s01_video",
+     "kind": "video",
+     "shot": "s01",
+     "route": "video.i2v",
+     "workflow": "workflows/draft/s01_video.api.json",
+     "files": [
+      {
+       "role": "image",
+       "targets": [
+        "395.image"
+       ],
+       "from": "job:s01_still"
+      }
+     ]
+    },
+    {
+     "id": "s02_still",
+     "kind": "still",
+     "shot": "s02",
+     "route": "still.klein_base",
+     "workflow": "workflows/draft/s02_still.api.json",
+     "files": []
+    },
+    {
+     "id": "s02_video",
+     "kind": "video",
+     "shot": "s02",
+     "route": "video.i2v",
+     "workflow": "workflows/draft/s02_video.api.json",
+     "files": [
+      {
+       "role": "image",
+       "targets": [
+        "395.image"
+       ],
+       "from": "lastframe:s01_video"
+      }
+     ]
+    },
+    {
+     "id": "voiceover",
+     "kind": "audio",
+     "shot": null,
+     "route": "audio.voice",
+     "workflow": "workflows/draft/voiceover.api.json",
+     "files": []
+    },
+    {
+     "id": "music",
+     "kind": "audio",
+     "shot": null,
+     "route": "audio.music",
+     "workflow": "workflows/draft/music.api.json",
+     "files": []
+    }
+   ],
+   "models": [
+    "ace_1.5_vae.safetensors",
+    "acestep_v1.5_xl_turbo_bf16.safetensors",
+    "flux2-vae.safetensors",
+    "flux3-image-klein-base-int8-convrot.safetensors",
+    "gemma4-12b-with-proj-ltx-2.5-bf16.safetensors",
+    "ltx-2.5-22b-distilled-UD-Q4_K_XL.gguf",
+    "ltx-2.5-audio-vae-bf16.safetensors",
+    "ltx-2.5-latent-spatial-upscaler-x2-bf16-1.0.safetensors",
+    "ltx-2.5-video-vae-conv-bf16.safetensors",
+    "qwen3.5_9b_flux3_prompt_upsampler_w4a8.safetensors",
+    "qwen3vl_4b_int8_convrot.safetensors",
+    "qwen_0.6b_ace15.safetensors",
+    "qwen_4b_ace15.safetensors"
+   ],
+   "notes": [],
+   "estimate": {
+    "gpu": "T4",
+    "tier": "draft",
+    "renders_cap": 10,
+    "gpu_minutes_24gb_class": 5.9,
+    "work_minutes": 14.8,
+    "setup_minutes": 15.7,
+    "download_gb": 80.7,
+    "session_minutes": 33.4,
+    "cu_per_hour": 1.8,
+    "compute_units": 1.0,
+    "assumptions": "rates, GPU speed and CU/hour are unverified placeholders; check the Google Colab Resources panel"
+   }
+  },
+  "standard": {
+   "min_vram_gb": 24,
+   "jobs": [
+    {
+     "id": "s01_still",
+     "kind": "still",
+     "shot": "s01",
+     "route": "still.klein_base",
+     "workflow": "workflows/standard/s01_still.api.json",
+     "files": []
+    },
+    {
+     "id": "s01_video",
+     "kind": "video",
+     "shot": "s01",
+     "route": "video.i2v",
+     "workflow": "workflows/standard/s01_video.api.json",
+     "files": [
+      {
+       "role": "image",
+       "targets": [
+        "395.image"
+       ],
+       "from": "job:s01_still"
+      }
+     ]
+    },
+    {
+     "id": "s02_still",
+     "kind": "still",
+     "shot": "s02",
+     "route": "still.klein_base",
+     "workflow": "workflows/standard/s02_still.api.json",
+     "files": []
+    },
+    {
+     "id": "s02_video",
+     "kind": "video",
+     "shot": "s02",
+     "route": "video.i2v",
+     "workflow": "workflows/standard/s02_video.api.json",
+     "files": [
+      {
+       "role": "image",
+       "targets": [
+        "395.image"
+       ],
+       "from": "lastframe:s01_video"
+      }
+     ]
+    },
+    {
+     "id": "voiceover",
+     "kind": "audio",
+     "shot": null,
+     "route": "audio.voice",
+     "workflow": "workflows/standard/voiceover.api.json",
+     "files": []
+    },
+    {
+     "id": "music",
+     "kind": "audio",
+     "shot": null,
+     "route": "audio.music",
+     "workflow": "workflows/standard/music.api.json",
+     "files": []
+    }
+   ],
+   "models": [
+    "ace_1.5_vae.safetensors",
+    "acestep_v1.5_xl_turbo_bf16.safetensors",
+    "flux2-vae.safetensors",
+    "flux3-image-klein-base-int8-convrot.safetensors",
+    "gemma4-12b-with-proj-ltx-2.5-bf16.safetensors",
+    "ltx-2.5-22b-distilled-UD-Q4_K_XL.gguf",
+    "ltx-2.5-audio-vae-bf16.safetensors",
+    "ltx-2.5-latent-spatial-upscaler-x2-bf16-1.0.safetensors",
+    "ltx-2.5-video-vae-conv-bf16.safetensors",
+    "qwen3.5_9b_flux3_prompt_upsampler_w4a8.safetensors",
+    "qwen3vl_4b_int8_convrot.safetensors",
+    "qwen_0.6b_ace15.safetensors",
+    "qwen_4b_ace15.safetensors"
+   ],
+   "notes": [],
+   "estimate": {
+    "gpu": "L4",
+    "tier": "standard",
+    "renders_cap": 16,
+    "gpu_minutes_24gb_class": 14.4,
+    "work_minutes": 17.3,
+    "setup_minutes": 15.7,
+    "download_gb": 80.7,
+    "session_minutes": 36.0,
+    "cu_per_hour": 4.8,
+    "compute_units": 2.88,
+    "assumptions": "rates, GPU speed and CU/hour are unverified placeholders; check the Google Colab Resources panel"
+   }
+  }
+ },
+ "gpu_tiers": {
+  "v": 1,
+  "note": "Google Colab GPUs mapped to video-director tiers. cu_per_hour values are approximate public figures and are UNVERIFIED: Google Colab changes them and shows the live rate in its Resources panel. Override with --cu-per-hour or manifest target.colab.cu_per_hour. speed is a multiplier on the director's per-render seconds (which assume a 24 GB-class GPU); also an unverified assumption.",
+  "gpus": {
+   "T4": {
+    "match": [
+     "T4"
+    ],
+    "vram_gb": 16,
+    "tier": "draft",
+    "cu_per_hour": 1.8,
+    "speed": 2.5,
+    "note": "fp16 only; no bf16/fp8. Draft tier at small sizes; LTX 22B needs GGUF and may still OOM."
+   },
+   "L4": {
+    "match": [
+     "L4"
+    ],
+    "vram_gb": 24,
+    "tier": "standard",
+    "cu_per_hour": 4.8,
+    "speed": 1.2,
+    "note": "24 GB nominal (about 22.5 GiB usable): standard tier; drop to draft if it runs out of memory."
+   },
+   "A100": {
+    "match": [
+     "A100"
+    ],
+    "vram_gb": 40,
+    "tier": "max",
+    "cu_per_hour": 11.8,
+    "speed": 0.5,
+    "note": "40 GB (sometimes 80 GB) runtimes."
+   },
+   "H100": {
+    "match": [
+     "H100"
+    ],
+    "vram_gb": 80,
+    "tier": "max",
+    "cu_per_hour": 18.0,
+    "speed": 0.3,
+    "note": "Availability varies by plan."
+   }
+  },
+  "unknown": {
+   "vram_gb": 0,
+   "tier": "draft",
+   "cu_per_hour": 12.0,
+   "speed": 2.5,
+   "note": "Unknown GPU: price pessimistically."
+  },
+  "session_overhead_minutes": {
+   "bootstrap": 6,
+   "per_gb_download": 0.12,
+   "collect_and_stop_reserve": 3
+  }
+ },
+ "max_session_minutes": 30,
+ "missing_assets": []
+}

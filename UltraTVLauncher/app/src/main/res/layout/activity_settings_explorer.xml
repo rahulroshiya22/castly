@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="horizontal"
+    android:background="#1a1a2e">
+
+    <!-- Left pane: Categories -->
+    <ListView
+        android:id="@+id/lvCategories"
+        android:layout_width="250dp"
+        android:layout_height="match_parent"
+        android:background="#16213e"
+        android:divider="#2d2d44"
+        android:dividerHeight="1dp"
+        android:choiceMode="singleChoice"
+        android:focusable="true"
+        android:nextFocusRight="@id/lvSettings"
+        android:padding="4dp" />
+
+    <!-- Divider -->
+    <View
+        android:layout_width="1dp"
+        android:layout_height="match_parent"
+        android:background="#00d2ff" />
+
+    <!-- Right pane: Settings list -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <!-- Header -->
+        <TextView
+            android:id="@+id/tvCategoryTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Settings"
+            android:textColor="#00d2ff"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:padding="12dp"
+            android:background="#16213e" />
+
+        <ListView
+            android:id="@+id/lvSettings"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:divider="#2d2d44"
+            android:dividerHeight="1dp"
+            android:focusable="true"
+            android:nextFocusLeft="@id/lvCategories"
+            android:padding="4dp" />
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,223 @@
+{
+ "v": 1,
+ "files": {
+  "gemma4-12b-with-proj-ltx-2.5-bf16.safetensors": {
+   "dir": "text_encoders",
+   "skills": [
+    "ltx-iclora-utils",
+    "ltx25-image-to-video",
+    "restyle"
+   ],
+   "loaders": [
+    "CLIPLoader.clip_name"
+   ],
+   "license": "Lightricks LTX-2 Community License (NOT OSI-approved; use restrictions, read it before commercial use)",
+   "repo": "Lightricks/LTX-2.5",
+   "path": "text_encoders/gemma4-12b-with-proj-ltx-2.5-bf16.safetensors",
+   "revision": "49b093a39c19169a8a81721dcc541e07e945232f",
+   "bytes": 26263858182,
+   "gated": true,
+   "url": "https://huggingface.co/Lightricks/LTX-2.5/resolve/49b093a39c19169a8a81721dcc541e07e945232f/text_encoders/gemma4-12b-with-proj-ltx-2.5-bf16.safetensors"
+  },
+  "flux3-image-klein-base-int8-convrot.safetensors": {
+   "dir": "diffusion_models",
+   "skills": [
+    "flux3-klein-stills"
+   ],
+   "loaders": [
+    "UNETLoader.unet_name"
+   ],
+   "license": "other (from the Hugging Face model card; confirm before commercial use)",
+   "repo": "black-forest-labs/flux-3-image-klein-comfy",
+   "path": "diffusion_models/flux3-image-klein-base-int8-convrot.safetensors",
+   "revision": "feef60b0aaf63a4773ace96636ebbcf43b881312",
+   "bytes": 5807427339,
+   "gated": true,
+   "url": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy/resolve/feef60b0aaf63a4773ace96636ebbcf43b881312/diffusion_models/flux3-image-klein-base-int8-convrot.safetensors"
+  },
+  "ltx-2.5-22b-distilled-UD-Q4_K_XL.gguf": {
+   "dir": "diffusion_models",
+   "skills": [
+    "ltx25-image-to-video"
+   ],
+   "loaders": [
+    "UnetLoaderGGUF.unet_name"
+   ],
+   "license": "Lightricks LTX-2 Community License (NOT OSI-approved; use restrictions, read it before commercial use)",
+   "repo": "unsloth/LTX-2.5-GGUF",
+   "path": "distilled/ltx-2.5-22b-distilled-UD-Q4_K_XL.gguf",
+   "revision": "ac3c540c6025903784336e99b2dc179385c4c3b7",
+   "bytes": 14000234880,
+   "gated": false,
+   "url": "https://huggingface.co/unsloth/LTX-2.5-GGUF/resolve/ac3c540c6025903784336e99b2dc179385c4c3b7/distilled/ltx-2.5-22b-distilled-UD-Q4_K_XL.gguf"
+  },
+  "ltx-2.5-latent-spatial-upscaler-x2-bf16-1.0.safetensors": {
+   "dir": "latent_upscale_models",
+   "skills": [
+    "ltx-iclora-utils",
+    "ltx25-image-to-video",
+    "restyle"
+   ],
+   "loaders": [
+    "LatentUpscaleModelLoader.model_name"
+   ],
+   "license": "Lightricks LTX-2 Community License (NOT OSI-approved; use restrictions, read it before commercial use)",
+   "repo": "Lightricks/LTX-2.5",
+   "path": "latent_upscale_models/ltx-2.5-latent-spatial-upscaler-x2-bf16-1.0.safetensors",
+   "revision": "49b093a39c19169a8a81721dcc541e07e945232f",
+   "bytes": 995778752,
+   "gated": true,
+   "url": "https://huggingface.co/Lightricks/LTX-2.5/resolve/49b093a39c19169a8a81721dcc541e07e945232f/latent_upscale_models/ltx-2.5-latent-spatial-upscaler-x2-bf16-1.0.safetensors"
+  },
+  "qwen3.5_9b_flux3_prompt_upsampler_w4a8.safetensors": {
+   "dir": "text_encoders",
+   "skills": [
+    "flux3-klein-stills"
+   ],
+   "loaders": [
+    "CLIPLoader.clip_name"
+   ],
+   "license": "other (from the Hugging Face model card; confirm before commercial use)",
+   "repo": "black-forest-labs/flux-3-image-klein-comfy",
+   "path": "text_encoders/qwen3.5_9b_flux3_prompt_upsampler_w4a8.safetensors",
+   "revision": "feef60b0aaf63a4773ace96636ebbcf43b881312",
+   "bytes": 6724090780,
+   "gated": true,
+   "url": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy/resolve/feef60b0aaf63a4773ace96636ebbcf43b881312/text_encoders/qwen3.5_9b_flux3_prompt_upsampler_w4a8.safetensors"
+  },
+  "qwen3vl_4b_int8_convrot.safetensors": {
+   "dir": "text_encoders",
+   "skills": [
+    "flux3-klein-stills"
+   ],
+   "loaders": [
+    "CLIPLoader.clip_name"
+   ],
+   "license": "other (from the Hugging Face model card; confirm before commercial use)",
+   "repo": "black-forest-labs/flux-3-image-klein-comfy",
+   "path": "text_encoders/qwen3vl_4b_int8_convrot.safetensors",
+   "revision": "feef60b0aaf63a4773ace96636ebbcf43b881312",
+   "bytes": 4858559240,
+   "gated": true,
+   "url": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy/resolve/feef60b0aaf63a4773ace96636ebbcf43b881312/text_encoders/qwen3vl_4b_int8_convrot.safetensors"
+  },
+  "ltx-2.5-audio-vae-bf16.safetensors": {
+   "dir": "vae",
+   "skills": [
+    "effect-recipe-read",
+    "ltx-iclora-utils",
+    "ltx25-image-to-video",
+    "one-take-vfx",
+    "restyle",
+    "shot-transitions"
+   ],
+   "loaders": [
+    "VAELoader.vae_name"
+   ],
+   "license": "Lightricks LTX-2 Community License (NOT OSI-approved; use restrictions, read it before commercial use)",
+   "repo": "Lightricks/LTX-2.5",
+   "path": "vae/ltx-2.5-audio-vae-bf16.safetensors",
+   "revision": "49b093a39c19169a8a81721dcc541e07e945232f",
+   "bytes": 364866540,
+   "gated": true,
+   "url": "https://huggingface.co/Lightricks/LTX-2.5/resolve/49b093a39c19169a8a81721dcc541e07e945232f/vae/ltx-2.5-audio-vae-bf16.safetensors"
+  },
+  "qwen_0.6b_ace15.safetensors": {
+   "dir": "text_encoders",
+   "skills": [
+    "music-sfx"
+   ],
+   "loaders": [
+    "DualCLIPLoader.clip_name1"
+   ],
+   "license": "apache-2.0 (from the Hugging Face model card; confirm before commercial use)",
+   "repo": "Comfy-Org/ACE-Step-1.5",
+   "path": "split_files/text_encoders/qwen_0.6b_ace15.safetensors",
+   "revision": "371bb1680f8c88d8c1083f6ffb6330d3d55bff76",
+   "bytes": 1191588248,
+   "gated": false,
+   "url": "https://huggingface.co/Comfy-Org/ACE-Step-1.5/resolve/371bb1680f8c88d8c1083f6ffb6330d3d55bff76/split_files/text_encoders/qwen_0.6b_ace15.safetensors"
+  },
+  "qwen_4b_ace15.safetensors": {
+   "dir": "text_encoders",
+   "skills": [
+    "music-sfx"
+   ],
+   "loaders": [
+    "DualCLIPLoader.clip_name2"
+   ],
+   "license": "apache-2.0 (from the Hugging Face model card; confirm before commercial use)",
+   "repo": "Comfy-Org/ACE-Step-1.5",
+   "path": "split_files/text_encoders/qwen_4b_ace15.safetensors",
+   "revision": "371bb1680f8c88d8c1083f6ffb6330d3d55bff76",
+   "bytes": 8379154232,
+   "gated": false,
+   "url": "https://huggingface.co/Comfy-Org/ACE-Step-1.5/resolve/371bb1680f8c88d8c1083f6ffb6330d3d55bff76/split_files/text_encoders/qwen_4b_ace15.safetensors"
+  },
+  "ltx-2.5-video-vae-conv-bf16.safetensors": {
+   "dir": "vae",
+   "skills": [
+    "ltx25-image-to-video"
+   ],
+   "loaders": [
+    "VAELoader.vae_name"
+   ],
+   "license": "Lightricks LTX-2 Community License (NOT OSI-approved; use restrictions, read it before commercial use)",
+   "repo": "Lightricks/LTX-2.5",
+   "path": "vae/ltx-2.5-video-vae-conv-bf16.safetensors",
+   "revision": "49b093a39c19169a8a81721dcc541e07e945232f",
+   "bytes": 1452269922,
+   "gated": true,
+   "url": "https://huggingface.co/Lightricks/LTX-2.5/resolve/49b093a39c19169a8a81721dcc541e07e945232f/vae/ltx-2.5-video-vae-conv-bf16.safetensors"
+  },
+  "ace_1.5_vae.safetensors": {
+   "dir": "vae",
+   "skills": [
+    "music-sfx"
+   ],
+   "loaders": [
+    "VAELoader.vae_name"
+   ],
+   "license": "apache-2.0 (from the Hugging Face model card; confirm before commercial use)",
+   "repo": "Comfy-Org/ACE-Step-1.5",
+   "path": "split_files/vae/ace_1.5_vae.safetensors",
+   "revision": "371bb1680f8c88d8c1083f6ffb6330d3d55bff76",
+   "bytes": 337431732,
+   "gated": false,
+   "url": "https://huggingface.co/Comfy-Org/ACE-Step-1.5/resolve/371bb1680f8c88d8c1083f6ffb6330d3d55bff76/split_files/vae/ace_1.5_vae.safetensors"
+  },
+  "acestep_v1.5_xl_turbo_bf16.safetensors": {
+   "dir": "diffusion_models",
+   "skills": [
+    "music-sfx"
+   ],
+   "loaders": [
+    "UNETLoader.unet_name"
+   ],
+   "license": "apache-2.0 (from the Hugging Face model card; confirm before commercial use)",
+   "repo": "Comfy-Org/ACE-Step-1.5",
+   "path": "split_files/diffusion_models/acestep_v1.5_xl_turbo_bf16.safetensors",
+   "revision": "371bb1680f8c88d8c1083f6ffb6330d3d55bff76",
+   "bytes": 9974719892,
+   "gated": false,
+   "url": "https://huggingface.co/Comfy-Org/ACE-Step-1.5/resolve/371bb1680f8c88d8c1083f6ffb6330d3d55bff76/split_files/diffusion_models/acestep_v1.5_xl_turbo_bf16.safetensors"
+  },
+  "flux2-vae.safetensors": {
+   "dir": "vae",
+   "skills": [
+    "flux3-klein-stills",
+    "relighting"
+   ],
+   "loaders": [
+    "VAELoader.vae_name"
+   ],
+   "license": "apache-2.0 (from the Hugging Face model card; confirm before commercial use)",
+   "repo": "Comfy-Org/Flux-2-Klein-4B",
+   "path": "split_files/vae/flux2-vae.safetensors",
+   "revision": "5b3abca5c0dc1ecd4eaf3340868d09063fc1c965",
+   "bytes": 336211292,
+   "gated": false,
+   "url": "https://huggingface.co/Comfy-Org/Flux-2-Klein-4B/resolve/5b3abca5c0dc1ecd4eaf3340868d09063fc1c965/split_files/vae/flux2-vae.safetensors"
+  }
+ }
+}

@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#060608" />
+  <meta property="og:title" content="Mirror BY RAHUL — Wireless Screen Mirror &amp; Video Cast" />
+  <meta property="og:description" content="Share your phone screen or cast videos to Android TV over Hotspot or Wi-Fi, with flexible TV/Phone/Both audio routing." />
+  <meta property="og:image" content="assets/logo.png" />
+  <meta name="twitter:card" content="summary" />
+  <title>Mirror BY RAHUL — Wireless Screen Mirror &amp; Video Cast</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient-glow"></div>
+
+  <!-- Sticky Responsive Header -->
+  <header class="topbar" id="topbar">
+    <div class="container topbar-inner">
+      <a href="#" class="brand">
+        <img src="assets/logo.png" alt="Mirror BY RAHUL Logo" class="brand-logo" />
+        <div class="brand-copy">
+          <span class="brand-title">Mirror</span>
+          <span class="brand-tag">BY RAHUL</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="#studio-sim" class="nav-link active" data-section="studio-sim">Preview</a>
+        <a href="#architecture" class="nav-link" data-section="architecture">Features</a>
+        <a href="#audio-matrix" class="nav-link" data-section="audio-matrix">Sound</a>
+        <a href="#downloads" class="nav-link" data-section="downloads">Download</a>
+        <a href="#faq" class="nav-link" data-section="faq">Guide</a>
+        <a href="#creator" class="nav-link" data-section="creator">Creator</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <a class="ig-pill" href="https://www.instagram.com/r0shiya.rahul/" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+            <circle cx="12" cy="12" r="4"></circle>
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
+          </svg>
+          <span class="ig-text">@r0shiya.rahul</span>
+        </a>
+
+        <a href="#downloads" class="btn-top-dl">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 4v11m0 0l-4-4m4 4l4-4M4 19h16"></path>
+          </svg>
+          <span>Get Apps</span>
+        </a>
+
+        <button id="btnMobileMenu" class="hamburger-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+    <div class="scroll-progress-track">
+      <div class="scroll-progress-fill" id="scrollProgressBar"></div>
+    </div>
+  </header>
+
+  <!-- Fullscreen Mobile / Tablet Glass Drawer -->
+  <div id="mobileDrawer" class="mobile-drawer" aria-hidden="true">
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+    <div class="drawer-sheet">
+      <div class="drawer-head">
+        <div class="brand">
+          <img src="assets/logo.png" alt="Logo" class="brand-logo" />
+          <div class="brand-copy">
+            <span class="brand-title">Mirror</span>
+            <span class="brand-tag">BY RAHUL</span>
+          </div>
+        </div>
+        <span class="drawer-caption">MENU</span>
+      </div>
+
+      <nav class="drawer-nav" aria-label="Mobile Navigation">
+        <a href="#studio-sim" class="drawer-link">
+          <span class="dl-icon">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="4" width="18" height="14" rx="2"></rect><path d="M8 21h8m-4-3v3"></path></svg>
+          </span>
+          <span>Interactive Preview</span>
+        </a>
+        <a href="#architecture" class="drawer-link">
+          <span class="dl-icon">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"></path></svg>
+          </span>
+          <span>Key Features</span>
+        </a>
+        <a href="#audio-matrix" class="drawer-link">
+          <span class="dl-icon">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M11 5L6 9H3v6h3l5 4V5z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path></svg>
+          </span>
+          <span>Sound Output Controls</span>
+        </a>
+        <a href="#downloads" class="drawer-link">
+          <span class="dl-icon">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 4v12m0 0l-4-4m4 4l4-4M4 20h16"></path></svg>
+          </span>
+          <span>Download Phone &amp; TV APKs</span>
+        </a>
+        <a href="#faq" class="drawer-link">
+          <span class="dl-icon">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.5 2.5 0 0 1 4.8.8c0 1.7-2.3 2-2.3 3.7m0 3h.01"></path></svg>
+          </span>
+          <span>How It Works (Guide)</span>
+        </a>
+        <a href="#creator" class="drawer-link">
+          <span class="dl-icon">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle></svg>
+          </span>
+          <span>About Rahul (@r0shiya.rahul)</span>
+        </a>
+      </nav>
+
+      <div class="drawer-cta-group">
+        <a href="downloads/MirrorByRahul-Phone.apk" class="btn-gold full" download>Download Phone APK</a>
+        <a href="downloads/MirrorByRahul-TV.apk" class="btn-outline full" download>Download TV APK</a>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero container">
+      <div class="hero-copy reveal is-visible">
+        <div class="eyebrow">
+          <span class="dot-live"></span>
+          <span>WIRELESS DISPLAY &amp; VIDEO CAST</span>
+        </div>
+
+        <h1>
+          Instant Screen Mirror.<br />
+          <em>Watch Even Locked.</em>
+        </h1>
+
+        <p class="hero-lead">
+          Share anything from your phone to your TV in seconds. Connect directly over <strong>Hotspot</strong> or <strong>Wi-Fi</strong>,
+          choose sound on <strong>TV, Phone Earphones, or Both</strong>, or cast movies &amp; video links to your TV and lock your phone screen.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#downloads" class="btn-gold has-icon">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 4v11m0 0l-4-4m4 4l4-4M4 19h16"></path>
+            </svg>
+            <span>Get Phone &amp; TV Apps</span>
+          </a>
+          <a href="#studio-sim" class="btn-outline has-icon">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="6 4 20 12 6 20 6 4"></polygon>
+            </svg>
+            <span>Interactive Preview</span>
+          </a>
+        </div>
+
+        <div class="spec-rail">
+          <div class="spec-item">
+            <span class="mono gold">ZERO BUFFER</span>
+            <span class="label">Smooth Screen Mirror</span>
+          </div>
+          <div class="spec-div"></div>
+          <div class="spec-item">
+            <span class="mono gold">BACKGROUND CAST</span>
+            <span class="label">Lock Your Phone Anytime</span>
+          </div>
+          <div class="spec-div"></div>
+          <div class="spec-item">
+            <span class="mono emerald">HOTSPOT &amp; WI-FI</span>
+            <span class="label">Auto TV Name Connect</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Dual-Device Simulator -->
+      <div id="studio-sim" class="studio-stage spotlight-surface reveal is-visible" data-sim-mode="cast">
+        <div class="stage-bar">
+          <div class="mode-switch" role="tablist">
+            <button class="mode-btn active" data-mode="cast">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><polygon points="10 9 15 12 10 15" fill="currentColor" stroke="none"></polygon></svg>
+              <span>Video Cast</span>
+            </button>
+            <button class="mode-btn" data-mode="mirror">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-6"></path><path d="M3 18a3 3 0 0 1 3 3m-3-7a7 7 0 0 1 7 7m-7-11a11 11 0 0 1 11 11"></path></svg>
+              <span>Screen Mirror</span>
+            </button>
+            <button class="mode-btn" data-mode="hotspot">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="2.2"></circle><path d="M7.5 7.5a6.5 6.5 0 0 1 9 0M4.8 4.8a10.2 10.2 0 0 1 14.4 0M12 14.2V21"></path></svg>
+              <span>Hotspot Mode</span>
+            </button>
+          </div>
+          <button id="btnSimLock" class="lock-toggle" title="Preview phone locked state">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <rect x="5" y="11" width="14" height="9" rx="2"></rect>
+              <path d="M8 11V7.5a4 4 0 0 1 8 0V11"></path>
+            </svg>
+            <span id="lockToggleText">Phone Unlocked</span>
+          </button>
+        </div>
+
+        <div class="hardware-rig">
+          <div class="device-phone" id="simPhone">
+            <div class="phone-speaker"></div>
+            <div class="phone-screen" id="simPhoneScreen">
+              <div class="phone-status">
+                <img src="assets/logo.png" alt="Mark" class="mini-logo" />
+                <div>
+                  <div class="ps-title">Mirror BY RAHUL</div>
+                  <div class="ps-sub" id="simPhoneSub">CONNECTED TO SMART TV</div>
+                </div>
+                <span class="badge-live" id="simBadge">PLAYING</span>
+              </div>
+
+              <div class="phone-panel" id="simPhoneContent">
+                <div class="pp-kicker" id="simKicker">PLAYING ON SMART TV</div>
+                <div class="pp-name" id="simMediaName">Movie Night.mp4</div>
+                <div class="pp-bar">
+                  <div class="pp-fill" id="simProgressFill"></div>
+                </div>
+                <div class="pp-meta">
+                  <span id="simPhoneMetaLeft">18:42 / 44:10</span>
+                  <span id="simPhoneMetaRight" class="gold">Smart TV</span>
+                </div>
+              </div>
+
+              <div class="audio-mini-row">
+                <span class="am-label">Sound:</span>
+                <span class="am-val gold" id="simAudioPill">TV</span>
+              </div>
+            </div>
+
+            <div class="phone-lockscreen hidden" id="simLockOverlay">
+              <div class="lock-time">20:24</div>
+              <div class="lock-date">Screen Off • Battery Saved</div>
+              <div class="lock-notif">
+                <span class="dot-live"></span>
+                <div>
+                  <strong>Mirror BY RAHUL</strong>
+                  <small id="lockNotifSub">Still playing smoothly on Smart TV</small>
+                </div>
+              </div>
+              <div class="lock-hint">Tap top lock pill to wake phone</div>
+            </div>
+          </div>
+
+          <!-- Animated Signal Bridge -->
+          <div class="signal-bridge">
+            <div class="bridge-line">
+              <span class="bridge-pulse"></span>
+              <span class="bridge-pulse delay"></span>
+            </div>
+            <div class="bridge-chip mono" id="simBridgeLabel">Video Cast Link</div>
+            <div class="bridge-sub" id="simBridgeSub">Phone screen can stay off</div>
+          </div>
+
+          <div class="device-tv">
+            <div class="tv-bezel">
+              <div class="tv-canvas" id="simTvCanvas">
+                <div class="tv-cinema-glow"></div>
+                <div class="tv-top-hud">
+                  <span class="mono" id="simTvTelemetry">SMART TV • PLAYING</span>
+                  <span class="tv-fit-pill">FIT / FILL</span>
+                </div>
+                <div class="tv-center-stage">
+                  <div class="tv-play-ring">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><polygon points="8 5 19 12 8 19 8 5"></polygon></svg>
+                  </div>
+                  <div class="tv-now" id="simTvTitle">Playing Video on TV</div>
+                  <div class="tv-detail" id="simTvDetail">Keep using your phone or lock the screen without interrupting TV.</div>
+                </div>
+                <div class="tv-brand-strip">Mirror BY RAHUL</div>
+              </div>
+            </div>
+            <div class="tv-stand"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feature Bento Cards with Bespoke SVG Icons -->
+    <section id="architecture" class="container section">
+      <div class="section-head reveal">
+        <span class="eyebrow-text">BUILT FOR EVERYDAY USE</span>
+        <h2>Simple Controls. Flagship Performance.</h2>
+      </div>
+
+      <div class="bento-grid">
+        <article class="bento-card wide gold-border spotlight-surface reveal">
+          <div class="card-head-row">
+            <span class="card-icon-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="5" width="18" height="13" rx="2"></rect>
+                <polygon points="10 9 15 11.5 10 14" fill="currentColor" stroke="none"></polygon>
+                <path d="M8 21h8"></path>
+              </svg>
+            </span>
+            <div class="card-index mono">01 / BACKGROUND VIDEO CAST</div>
+          </div>
+          <h3>Pick a Phone Video or Link — Then Lock Your Phone</h3>
+          <p>
+            Choose any video thumbnail from your phone gallery or paste a video link to send it straight to your TV. Queue multiple videos with <strong>Up Next</strong>, set a bedtime sleep timer, and turn off your phone screen completely while TV playback runs smoothly.
+          </p>
+        </article>
+
+        <article class="bento-card spotlight-surface reveal">
+          <div class="card-head-row">
+            <span class="card-icon-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round">
+                <circle cx="12" cy="12" r="2.2"></circle>
+                <path d="M7.5 7.5a6.5 6.5 0 0 1 9 0M4.8 4.8a10.2 10.2 0 0 1 14.4 0M12 14.2V21"></path>
+              </svg>
+            </span>
+            <div class="card-index mono">02 / HOTSPOT &amp; WI-FI</div>
+          </div>
+          <h3>Works With or Without Wi-Fi</h3>
+          <p>
+            No router nearby? Turn on your phone Hotspot and connect your TV directly. Or use your home Wi-Fi seamlessly — your TV shows up automatically by name, or pair instantly via QR.
+          </p>
+        </article>
+
+        <article class="bento-card spotlight-surface reveal">
+          <div class="card-head-row">
+            <span class="card-icon-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round">
+                <path d="M3 7V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-6"></path>
+                <path d="M3 18a3 3 0 0 1 3 3m-3-7a7 7 0 0 1 7 7m-7-11a11 11 0 0 1 11 11"></path>
+              </svg>
+            </span>
+            <div class="card-index mono">03 / SCREEN MIRROR &amp; PRIVACY</div>
+          </div>
+          <h3>Zero-Lag Share + Privacy Pause</h3>
+          <p>
+            Mirror games, reels, and apps with Cinema or Gaming presets. Need to type a password? Tap <strong>Privacy Pause</strong> to cover the TV screen instantly, or use <strong>Blackout Saver</strong> to dim your phone display.
+          </p>
+        </article>
+
+        <article class="bento-card spotlight-surface reveal">
+          <div class="card-head-row">
+            <span class="card-icon-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="6" y="3" width="12" height="18" rx="3"></rect>
+                <circle cx="12" cy="9" r="2.2"></circle>
+                <path d="M9.5 15.5h5"></path>
+              </svg>
+            </span>
+            <div class="card-index mono">04 / TOUCHPAD &amp; TV REMOTE</div>
+          </div>
+          <h3>Buttons &amp; Touchpad Pointer</h3>
+          <p>
+            Switch between tactile D-Pad TV buttons or a smooth Obsidian Touchpad cursor to click, adjust TV volume, toggle Screen Fit/Fill, and control playback from the sofa.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Interactive Sound Output Matrix + Animated Equalizer -->
+    <section id="audio-matrix" class="container section">
+      <div class="audio-showcase spotlight-surface reveal">
+        <div class="audio-copy">
+          <span class="eyebrow-text">SOUND OUTPUT CONTROL</span>
+          <h2>Listen on TV, Phone, or Both</h2>
+          <p>
+            Choose where movie and mirror audio plays — watch silently on TV while listening through your phone earphones, or fill the room with both.
+          </p>
+
+          <div class="audio-pills" id="audioPills">
+            <button class="apill active" data-route="tv">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="18" height="11" rx="1"></rect><path d="M8 20h8m-4-3v3"></path></svg>
+              <span>TV</span>
+            </button>
+            <button class="apill" data-route="phone">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 13a8 8 0 0 1 16 0v4a2 2 0 0 1-2 2h-1v-6h3M4 13v4a2 2 0 0 0 2 2h1v-6H4"></path></svg>
+              <span>Phone / Earphones</span>
+            </button>
+            <button class="apill" data-route="both">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="12" height="9" rx="1"></rect><rect x="16" y="9" width="5" height="11" rx="1"></rect><path d="M7 14v3m-3 0h6"></path></svg>
+              <span>Both</span>
+            </button>
+            <button class="apill" data-route="mute">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4V5zM16 9l5 6m0-6l-5 6"></path></svg>
+              <span>Mute</span>
+            </button>
+          </div>
+
+          <div class="sync-tuner">
+            <div class="sync-top">
+              <span>Earphone Sound Sync</span>
+              <span class="mono gold" id="webSyncVal">0 ms</span>
+            </div>
+            <input type="range" id="webSyncSlider" min="-500" max="500" value="0" aria-label="Earphone Sound Sync" />
+          </div>
+        </div>
+
+        <div class="audio-card-readout">
+          <div class="route-status-tag" id="routeTitle">TV • BIG SCREEN SOUND</div>
+          <p class="route-desc" id="routeDesc">
+            Sound plays directly on your TV speakers while your phone stays quiet and saves battery.
+          </p>
+          <div class="route-badges">
+            <div class="rb-node" id="nodePhone">
+              <div class="rb-head">
+                <span class="rb-name">Phone / Earphones</span>
+                <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+              </div>
+              <span class="rb-state mono" id="nodePhoneState">Quiet</span>
+            </div>
+            <div class="rb-node active" id="nodeTv">
+              <div class="rb-head">
+                <span class="rb-name">TV Speakers</span>
+                <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+              </div>
+              <span class="rb-state mono" id="nodeTvState">Active</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Downloads + Phone Camera QR Modal Trigger -->
+    <section id="downloads" class="container section">
+      <div class="section-head dl-head-split reveal">
+        <div>
+          <span class="eyebrow-text">INSTALL BOTH APPS</span>
+          <h2>Download Mirror BY RAHUL</h2>
+        </div>
+        <button id="btnOpenQrModal" class="btn-outline has-icon">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 8V5a1 1 0 0 1 1-1h3m8 0h3a1 1 0 0 1 1 1v3m0 8v3a1 1 0 0 1-1 1h-3m-8 0H5a1 1 0 0 1-1-1v-3M7 12h10"></path>
+          </svg>
+          <span>Scan QR on Phone</span>
+        </button>
+      </div>
+
+      <div class="dl-grid">
+        <div class="dl-card spotlight-surface reveal">
+          <div class="dl-card-top">
+            <span class="card-icon-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85"><rect x="6" y="2.5" width="12" height="19" rx="2.5"></rect><path d="M10.5 18h3"></path></svg>
+            </span>
+            <div class="dl-meta mono gold">FOR YOUR PHONE • 2.1 MB</div>
+          </div>
+          <h3>Mirror BY RAHUL (Phone)</h3>
+          <p>Find your TV by name over Hotspot or Wi-Fi, mirror your screen, cast phone videos or links, switch sound output, and use Touchpad remote controls.</p>
+          <a href="downloads/MirrorByRahul-Phone.apk" class="btn-gold full has-icon" download>
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M4 19h16"></path></svg>
+            <span>Download Phone App</span>
+          </a>
+        </div>
+
+        <div class="dl-card spotlight-surface reveal">
+          <div class="dl-card-top">
+            <span class="card-icon-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round"><rect x="2.5" y="4.5" width="19" height="12.5" rx="2"></rect><path d="M8 20h8m-4-3v3"></path></svg>
+            </span>
+            <div class="dl-meta mono gold">FOR YOUR ANDROID TV • 2.1 MB</div>
+          </div>
+          <h3>Mirror BY RAHUL (TV)</h3>
+          <p>Separate Leanback TV app featuring your custom brand icon, smart standby hub, Privacy Curtain, pointer cursor, and smooth cinema video playback.</p>
+          <a href="downloads/MirrorByRahul-TV.apk" class="btn-gold full has-icon" download>
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M4 19h16"></path></svg>
+            <span>Download TV App</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Quick-Start FAQ Guide -->
+    <section id="faq" class="container section">
+      <div class="section-head reveal">
+        <span class="eyebrow-text">QUICK START</span>
+        <h2>Common Questions</h2>
+      </div>
+
+      <div class="faq-list reveal">
+        <div class="faq-item open">
+          <button class="faq-q" aria-expanded="true">
+            <span>How do I connect with just my Phone Hotspot (no router needed)?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-a">
+            Turn on your phone's Hotspot, connect your TV to that Hotspot network once, open <strong>Mirror BY RAHUL</strong> on both devices, select <strong>Hotspot</strong> (or leave on <strong>Auto</strong>), and tap <strong>Find TV</strong>. Your TV appears by friendly name automatically.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            <span>Can I lock my phone or open WhatsApp while a movie plays on TV?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-a">
+            Yes — switch to the <strong>Video</strong> tab in the phone app, tap any video from your gallery or paste a direct video link. The TV takes over playback smoothly so you can lock your phone completely or use other apps without interrupting the TV.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            <span>How do I listen through Bluetooth earphones while watching quietly on TV?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-a">
+            Select <strong>Phone</strong> under Sound Output. TV speakers mute immediately while synced audio plays in your phone or earphones. If Bluetooth earbuds have slight delay, adjust the <strong>Earphone Sound Sync</strong> slider inside the Remote tab.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            <span>Does installing this replace my TV's original Miracast app?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-a">
+            No. <strong>Mirror BY RAHUL</strong> installs cleanly as its own standalone app alongside your TV's built-in system Miracast, and even includes a quick button on the TV home screen if you ever want to open system Miracast.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Creator / Instagram -->
+    <section id="creator" class="container section creator-sec">
+      <div class="creator-card spotlight-surface reveal">
+        <img src="assets/logo.png" alt="Mirror BY RAHUL" class="creator-logo" />
+        <div class="creator-info">
+          <span class="eyebrow-text">CREATED BY</span>
+          <h2>Rahul</h2>
+          <p>
+            Crafted to feel fast, clean, and premium — simple enough for anyone to connect in one tap over Hotspot or Wi-Fi.
+          </p>
+          <div class="creator-links">
+            <a href="https://www.instagram.com/r0shiya.rahul/" target="_blank" rel="noopener noreferrer" class="btn-gold has-icon">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle></svg>
+              <span>Follow @r0shiya.rahul on Instagram</span>
+            </a>
+            <button id="btnWebCopyIg" class="btn-outline has-icon">
+              <svg id="copyIgIcon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              <span id="copyIgText">Copy @r0shiya.rahul</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <div class="footer-left">
+      <img src="assets/logo.png" alt="Logo" class="footer-logo" />
+      <span>Mirror BY RAHUL • v2.1</span>
+    </div>
+    <div class="footer-center">
+      <a href="#studio-sim">Preview</a>
+      <a href="#architecture">Features</a>
+      <a href="#downloads">Download</a>
+      <a href="#faq">Guide</a>
+    </div>
+    <div class="footer-right">
+      <a href="https://www.instagram.com/r0shiya.rahul/" target="_blank" rel="noopener noreferrer">IG: @r0shiya.rahul</a>
+    </div>
+  </footer>
+
+  <!-- Floating Mobile Bottom Dock (<= 640px) -->
+  <nav class="mobile-dock" id="mobileDock" aria-label="Quick Mobile Navigation">
+    <a href="#studio-sim" class="dock-item active" data-section="studio-sim">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"></rect><path d="M8 21h8m-4-3v3"></path></svg>
+      <span>Preview</span>
+    </a>
+    <a href="#architecture" class="dock-item" data-section="architecture">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"></path></svg>
+      <span>Features</span>
+    </a>
+    <a href="#audio-matrix" class="dock-item" data-section="audio-matrix">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4V5z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path></svg>
+      <span>Sound</span>
+    </a>
+    <a href="#downloads" class="dock-item" data-section="downloads">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M4 19h16"></path></svg>
+      <span>Get Apps</span>
+    </a>
+  </nav>
+
+  <!-- Scan QR on Phone Modal -->
+  <div id="qrModal" class="qr-modal hidden" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Scan QR to download APK">
+    <div class="qr-backdrop" id="qrBackdrop"></div>
+    <div class="qr-card">
+      <div class="qr-top">
+        <div>
+          <span class="eyebrow-text">INSTANT CAMERA INSTALL</span>
+          <h3>Scan with Your Phone</h3>
+        </div>
+        <button id="btnCloseQrModal" class="qr-close" aria-label="Close QR dialog">&times;</button>
+      </div>
+      <div class="qr-tabs">
+        <button class="qr-tab active" data-qr-target="phone">Phone APK</button>
+        <button class="qr-tab" data-qr-target="tv">TV APK</button>
+        <button class="qr-tab" data-qr-target="site">Open Website</button>
+      </div>
+      <div class="qr-box" id="qrRenderBox"></div>
+      <div class="qr-host-row">
+        <label for="qrHostInput" class="mono">Address:</label>
+        <input id="qrHostInput" type="text" value="10.168.188.180:8090" />
+      </div>
+      <div class="qr-url mono" id="qrTargetUrl">http://10.168.188.180:8090/downloads/MirrorByRahul-Phone.apk</div>
+    </div>
+  </div>
+
+  <script src="qrcode.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

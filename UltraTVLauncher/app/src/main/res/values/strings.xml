@@ -1,0 +1,29 @@
+<resources>
+    <string name="app_name">TV Launcher</string>
+    <string name="developer_name">Rahul OP</string>
+    <string name="input_sources">📡 Input Sources</string>
+    <string name="favorites">⭐ Favorites</string>
+    <string name="quick_tools">🛠 Quick Tools</string>
+    <string name="recent_apps">🕐 Recent</string>
+    <string name="all_apps">All Apps</string>
+    <string name="settings_explorer">Settings Explorer</string>
+    <string name="browser">Browser</string>
+    <string name="file_manager">Files</string>
+    <string name="system_info">System Info</string>
+    <string name="mirror">Mirror</string>
+    <string name="keyboard">Keyboard</string>
+    <string name="clean_ram">Clean RAM</string>
+    <string name="add_favorite">Add to Favorites</string>
+    <string name="remove_favorite">Remove from Favorites</string>
+    <string name="no_apps">No apps found</string>
+    <string name="connected">📱 Connected</string>
+    <string name="waiting">Waiting for phone...</string>
+    <string name="transfer_complete">Transfer Complete</string>
+    <string name="av">AV</string>
+    <string name="hdmi1">HDMI 1</string>
+    <string name="hdmi2">HDMI 2</string>
+    <string name="hdmi3">HDMI 3</string>
+    <string name="usb">USB</string>
+    <string name="accessibility_service_desc">TV Launcher Remote Control service allows your phone companion app to navigate, click, and enter text across TV apps.</string>
+    <string name="ime_service_name">TV Launcher Phone Keyboard</string>
+</resources>

@@ -1,0 +1,4 @@
+-dontwarn com.aura.mirror.**
+-dontwarn androidx.media3.**
+-dontwarn com.google.zxing.**
+-dontwarn com.journeyapps.barcodescanner.**

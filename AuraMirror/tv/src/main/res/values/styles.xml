@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="MirrorTheme" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:windowBackground">@color/obsidian_bg</item>
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:fontFamily">@font/font_brand</item>
+        <item name="fontFamily">@font/font_brand</item>
+        <item name="colorAccent">@color/gold_primary</item>
+    </style>
+</resources>

@@ -1,0 +1,176 @@
+{
+  "schema_version": "1.0",
+  "created": "2026-12-09T12:06:00",
+  "id": "mirror-rahul-promo",
+  "brief": {
+    "prompt": "A crisp luxury 10-second promo loop for Mirror BY RAHUL wireless phone-to-TV hardware aesthetic in obsidian black and champagne gold.",
+    "kind": "product",
+    "length_s": 10,
+    "aspect": "16:9",
+    "fps": 24,
+    "style": "luxury product commercial, obsidian matte black and brushed champagne gold, architectural rim light",
+    "audio": {
+      "narration": false,
+      "music": false,
+      "sfx": false,
+      "lip_sync": false,
+      "music_file": null,
+      "language": "en"
+    },
+    "captions": "off",
+    "deliverables": ["16:9"],
+    "commercial_use": false,
+    "defaults_used": ["fps 24"]
+  },
+  "target": {
+    "kind": "google_colab",
+    "url": "",
+    "gpu": "NVIDIA L4",
+    "vram_gb": 24,
+    "budget": {
+      "max_gpu_minutes": 30,
+      "max_credits": 10,
+      "credit_unit": "compute-units",
+      "deadline_minutes": null
+    }
+  },
+  "tier": "standard",
+  "tier_reason": "24 GB L4 Colab fits LTX-2.5 standard I2V and FLUX Klein stills cleanly",
+  "caps": {
+    "still_retries": 2,
+    "still_variants": 1,
+    "video_retries": 1,
+    "continuity_regens": 1,
+    "max_renders": 10,
+    "max_gpu_minutes": 30,
+    "pass_mean": 3.5,
+    "pass_min": 3
+  },
+  "gates": {
+    "bible": "auto",
+    "plan": "auto",
+    "spend": "human",
+    "final": "auto"
+  },
+  "stages": {
+    "intake": "done",
+    "preflight": "pending",
+    "bible": "pending",
+    "plan": "pending",
+    "stills": "pending",
+    "video": "pending",
+    "continuity": "pending",
+    "audio": "pending",
+    "post": "pending",
+    "assembly": "pending",
+    "critique": "pending"
+  },
+  "bible": {
+    "path": "mirror-rahul-promo/bible.md",
+    "logline": "Seamless wireless phone screen mirror, touch control, and fast APK transfer on TV.",
+    "cast": [],
+    "style": "Obsidian black and brushed champagne gold industrial showcase",
+    "lut": null,
+    "voice": ""
+  },
+  "shots": [
+    {
+      "id": "s01",
+      "beat": "1 hero",
+      "start_s": 0.0,
+      "duration_s": 5,
+      "type": "product",
+      "framing": "wide",
+      "camera": "slow push-in",
+      "cast": [],
+      "location": "obsidian studio desk",
+      "narration": null,
+      "sfx": null,
+      "chain_from": null,
+      "transition_in": "cut",
+      "still": {
+        "route": "still.klein_base",
+        "status": "done",
+        "prompt": "Minimalist obsidian studio desk featuring floating ultra-thin Smart TV on champagne-gold stand bridged by delicate gold light waves from a flagship titanium smartphone.",
+        "seed": 4201
+      },
+      "video": {
+        "route": "video.i2v",
+        "status": "pending",
+        "prompt": "Smooth slow push-in dolly shot; delicate champagne-gold wireless light waves shimmer continuously between phone and OLED TV screen.",
+        "seed": 4201
+      },
+      "status": "pending",
+      "extra": []
+    },
+    {
+      "id": "s02",
+      "beat": "2 touch",
+      "start_s": 5.0,
+      "duration_s": 5,
+      "type": "product",
+      "framing": "medium close-up",
+      "camera": "gentle parallax",
+      "cast": [],
+      "location": "living room lounge",
+      "narration": null,
+      "sfx": null,
+      "chain_from": "s01",
+      "transition_in": "cut",
+      "still": {
+        "route": "still.klein_base",
+        "status": "done",
+        "prompt": "Close-up of smartphone touchscreen mirroring dark OLED Smart TV UI with golden fingertip ripple light matching the background TV.",
+        "seed": 4202
+      },
+      "video": {
+        "route": "video.i2v",
+        "status": "pending",
+        "prompt": "Gentle parallax pan; warm golden fingertip ripple expands across phone glass as blurred Smart TV responds smoothly.",
+        "seed": 4202
+      },
+      "status": "pending",
+      "extra": []
+    }
+  ],
+  "audio": {
+    "voiceover": {
+      "route": "audio.voice",
+      "status": "skipped",
+      "params": {},
+      "seed": 1
+    },
+    "music": {
+      "route": "audio.music",
+      "status": "skipped",
+      "params": {
+        "tags": "minimal dark ambient electronics",
+        "lyrics": "[instrumental]"
+      }
+    },
+    "sfx": []
+  },
+  "post": [],
+  "assembly": {
+    "status": "pending",
+    "xfade": 0.4,
+    "beats_file": null,
+    "captions": "off",
+    "exports": [
+      {
+        "aspect": "16:9",
+        "method": "crop",
+        "file": null
+      }
+    ],
+    "output": null
+  },
+  "cost": {
+    "renders": 0,
+    "estimate_gpu_minutes": null,
+    "actual_gpu_minutes": 0,
+    "rates_s_per_render": {},
+    "rates_note": "unverified assumptions"
+  },
+  "log": []
+}

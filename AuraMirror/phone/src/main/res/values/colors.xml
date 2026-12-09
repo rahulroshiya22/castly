@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="obsidian_bg">#070709</color>
+    <color name="obsidian_bar">#0A0A0D</color>
+    <color name="charcoal_surface">#111115</color>
+    <color name="charcoal_elevated">#16161C</color>
+    <color name="charcoal_inset">#0B0B0F</color>
+    <color name="gold_primary">#DFBA62</color>
+    <color name="gold_bright">#F4DB95</color>
+    <color name="gold_bronze">#9C772B</color>
+    <color name="gold_rim">#44DFBA62</color>
+    <color name="ivory_ink">#F5F2EB</color>
+    <color name="pewter_ink">#ADA89E</color>
+    <color name="muted_ink">#6D6961</color>
+    <color name="emerald_live">#2ECC8F</color>
+    <color name="ruby_alert">#E05260</color>
+</resources>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Machined bevel rim gradient -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="135"
+                android:endColor="#1D1D24"
+                android:startColor="#3A352C" />
+            <corners android:radius="20dp" />
+        </shape>
+    </item>
+    <!-- Inner charcoal studio surface -->
+    <item
+        android:bottom="1dp"
+        android:left="1dp"
+        android:right="1dp"
+        android:top="1dp">
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="135"
+                android:endColor="#0E0E12"
+                android:startColor="#15151B" />
+            <corners android:radius="19dp" />
+        </shape>
+    </item>
+</layer-list>

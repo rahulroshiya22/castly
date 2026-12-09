@@ -1,0 +1,2 @@
+-dontwarn com.aura.mirror.**
+-dontwarn androidx.media3.**

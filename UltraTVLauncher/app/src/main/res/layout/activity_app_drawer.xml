@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#1a1a2e">
+
+    <!-- Search bar + Sort -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="8dp"
+        android:gravity="center_vertical">
+
+        <EditText
+            android:id="@+id/etSearch"
+            android:layout_width="0dp"
+            android:layout_height="40dp"
+            android:layout_weight="1"
+            android:hint="Search apps..."
+            android:textColor="#FFFFFF"
+            android:textColorHint="#80FFFFFF"
+            android:textSize="14sp"
+            android:background="@drawable/bg_search_bar"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:singleLine="true"
+            android:imeOptions="actionSearch"
+            android:inputType="text"
+            android:focusable="true"
+            android:nextFocusDown="@id/tabAll" />
+
+        <Spinner
+            android:id="@+id/spinnerSort"
+            android:layout_width="120dp"
+            android:layout_height="40dp"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/bg_card_focused"
+            android:focusable="true"
+            android:nextFocusDown="@id/tabAll" />
+    </LinearLayout>
+
+    <!-- Tabs -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingStart="8dp"
+        android:paddingEnd="8dp"
+        android:paddingBottom="4dp">
+
+        <Button
+            android:id="@+id/tabAll"
+            android:layout_width="0dp"
+            android:layout_height="36dp"
+            android:layout_weight="1"
+            android:text="All"
+            android:textColor="#00d2ff"
+            android:textSize="13sp"
+            android:background="@drawable/bg_button"
+            android:focusable="true"
+            android:layout_marginEnd="4dp"
+            android:nextFocusUp="@id/etSearch"
+            android:nextFocusDown="@id/rvApps" />
+
+        <Button
+            android:id="@+id/tabUser"
+            android:layout_width="0dp"
+            android:layout_height="36dp"
+            android:layout_weight="1"
+            android:text="User"
+            android:textColor="#FFFFFF"
+            android:textSize="13sp"
+            android:background="@drawable/bg_button"
+            android:focusable="true"
+            android:layout_marginEnd="4dp"
+            android:nextFocusUp="@id/etSearch"
+            android:nextFocusDown="@id/rvApps" />
+
+        <Button
+            android:id="@+id/tabSystem"
+            android:layout_width="0dp"
+            android:layout_height="36dp"
+            android:layout_weight="1"
+            android:text="System"
+            android:textColor="#FFFFFF"
+            android:textSize="13sp"
+            android:background="@drawable/bg_button"
+            android:focusable="true"
+            android:layout_marginEnd="4dp"
+            android:nextFocusUp="@id/etSearch"
+            android:nextFocusDown="@id/rvApps" />
+
+        <Button
+            android:id="@+id/tabGames"
+            android:layout_width="0dp"
+            android:layout_height="36dp"
+            android:layout_weight="1"
+            android:text="Games"
+            android:textColor="#FFFFFF"
+            android:textSize="13sp"
+            android:background="@drawable/bg_button"
+            android:focusable="true"
+            android:nextFocusUp="@id/etSearch"
+            android:nextFocusDown="@id/rvApps" />
+    </LinearLayout>
+
+    <!-- App count -->
+    <TextView
+        android:id="@+id/tvAppCount"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="0 apps"
+        android:textColor="#80FFFFFF"
+        android:textSize="12sp"
+        android:paddingStart="12dp"
+        android:paddingBottom="4dp" />
+
+    <!-- App Grid -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvApps"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:padding="8dp"
+        android:focusable="true"
+        android:nextFocusUp="@id/tabAll" />
+</LinearLayout>

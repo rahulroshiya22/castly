@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="obsidian_bg">#06090F</color>
+    <color name="obsidian_surface">#0E1523</color>
+    <color name="obsidian_card">#CC121C2E</color>
+    <color name="obsidian_card_focused">#1B2A44</color>
+    <color name="cyan_accent">#22D3EE</color>
+    <color name="cyan_dark">#0891B2</color>
+    <color name="gold_accent">#F59E0B</color>
+    <color name="emerald_accent">#10B981</color>
+    <color name="rose_accent">#F43F5E</color>
+    <color name="text_primary">#F8FAFC</color>
+    <color name="text_secondary">#94A3B8</color>
+    <color name="text_muted">#64748B</color>
+    <color name="glass_stroke">#24FFFFFF</color>
+</resources>

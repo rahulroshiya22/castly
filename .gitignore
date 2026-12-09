@@ -1,0 +1,22 @@
+# SDKs, Gradle Wrapper Cache & Build Outputs
+android-sdk/
+gradle-8.5/
+**/.gradle/
+**/build/
+**/node_modules/
+.idea/
+*.iml
+local.properties
+.DS_Store
+Thumbs.db
+
+# Legacy APKs & third-party archives
+open-source-apks/
+AuraMirrorPhone.apk
+AuraMirrorTV.apk
+AuraWebTV.apk
+com.premium.tv.launcher.ui.apk
+TVLauncher-RahulOP.apk
+TVRemote-PhoneApp.apk
+MirrorByRahul-Phone.apk
+MirrorByRahul-TV.apk
